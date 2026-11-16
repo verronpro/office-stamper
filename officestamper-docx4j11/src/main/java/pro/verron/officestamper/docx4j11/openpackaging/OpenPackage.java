@@ -41,7 +41,7 @@ import static pro.verron.officestamper.docx4j11.openpackaging.OpenpackagingUtils
 /// alive while a resolution is in progress, because the caller passes it in.
 ///
 /// @param <T> the type of the [OpcPackage] being managed
-public final class OpenPackage<T extends OpcPackage> {
+public class OpenPackage<T extends OpcPackage> {
     /// The per-document instance pool. Keys are held WEAKLY: a pooled
     /// [OpcPackage] no longer referenced by the caller becomes collectable, so
     /// the pool cannot leak stamped documents (see

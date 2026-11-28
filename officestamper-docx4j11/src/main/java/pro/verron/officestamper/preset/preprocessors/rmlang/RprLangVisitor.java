@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.preprocessors.rmlang;
 public class RprLangVisitor extends pro.verron.officestamper.docx.preset.rmlang.RprLangVisitor {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public RprLangVisitor() {}
+    public RprLangVisitor() {
+        // Empty on purpose: no state to initialize.
+    }
 }

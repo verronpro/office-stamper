@@ -9,5 +9,7 @@ package pro.verron.officestamper.utils.pml;
 public class PptxRenderer extends pro.verron.officestamper.docx.pml.PptxRenderer {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public PptxRenderer() {}
+    public PptxRenderer() {
+        // Empty on purpose: no state to initialize.
+    }
 }

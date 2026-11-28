@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.postprocessors.cleanendnotes;
 public class RemoveOrphanedEndnotesProcessor extends pro.verron.officestamper.docx.preset.cleanendnotes.RemoveOrphanedEndnotesProcessor {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public RemoveOrphanedEndnotesProcessor() {}
+    public RemoveOrphanedEndnotesProcessor() {
+        // Empty on purpose: no state to initialize.
+    }
 }

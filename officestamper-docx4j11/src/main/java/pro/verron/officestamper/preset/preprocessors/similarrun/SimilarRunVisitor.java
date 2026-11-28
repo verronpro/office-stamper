@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.preprocessors.similarrun;
 public class SimilarRunVisitor extends pro.verron.officestamper.docx.preset.similarrun.SimilarRunVisitor {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public SimilarRunVisitor() {}
+    public SimilarRunVisitor() {
+        // Empty on purpose: no state to initialize.
+    }
 }

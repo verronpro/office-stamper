@@ -21,6 +21,7 @@ import static java.util.Collections.emptyList;
 public final class DocxDocumentUtil {
 
     private DocxDocumentUtil() {
+        // Empty on purpose: no state to initialize.
     }
 
     /// Finds the smallest common parent between two objects — the insertable content holder that

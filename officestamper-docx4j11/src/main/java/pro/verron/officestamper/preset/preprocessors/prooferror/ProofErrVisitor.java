@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.preprocessors.prooferror;
 public class ProofErrVisitor extends pro.verron.officestamper.docx.preset.prooferror.ProofErrVisitor {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public ProofErrVisitor() {}
+    public ProofErrVisitor() {
+        // Empty on purpose: no state to initialize.
+    }
 }

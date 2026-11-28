@@ -27,6 +27,7 @@ public class RemoveOrphanedFootnotesProcessor
 
     /// Creates an orphaned-footnotes removal post-processor.
     public RemoveOrphanedFootnotesProcessor() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Override

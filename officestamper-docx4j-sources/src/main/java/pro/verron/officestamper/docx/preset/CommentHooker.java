@@ -25,6 +25,7 @@ public final class CommentHooker
 
     /// Creates a comment hooker pre-processor.
     public CommentHooker() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Override
@@ -50,6 +51,7 @@ public final class CommentHooker
 
         /// Creates an empty collector.
         public CRSCollector() {
+            // Empty on purpose: no state to initialize.
         }
 
         private final List<CommentRangeStart> results = new ArrayList<>();

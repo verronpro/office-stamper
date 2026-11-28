@@ -19,6 +19,7 @@ public final class TraceabilityReport
 
     /// Default constructor.
     public TraceabilityReport() {
+        // Empty on purpose: no state to initialize.
     }
 
     /// Creates a report with the given metadata and an empty resolution list.

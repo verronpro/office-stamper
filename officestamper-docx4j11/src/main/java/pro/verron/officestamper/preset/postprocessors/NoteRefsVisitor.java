@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.postprocessors;
 public class NoteRefsVisitor extends pro.verron.officestamper.docx.preset.cleanfootnotes.NoteRefsVisitor {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public NoteRefsVisitor() {}
+    public NoteRefsVisitor() {
+        // Empty on purpose: no state to initialize.
+    }
 }

@@ -29,6 +29,7 @@ public class CommentRemover
 
     /// Creates a comment remover post-processor.
     public CommentRemover() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Override

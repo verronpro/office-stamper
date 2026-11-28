@@ -15,6 +15,7 @@ public class DocxStamperProvider
 
     /// Creates the docx4j 11 ServiceLoader provider.
     public DocxStamperProvider() {
+        // Empty on purpose: no state to initialize.
     }
 
     private final OfficeStamper delegate =

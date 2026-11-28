@@ -20,6 +20,7 @@ public class RemoveProofErrors
 
     /// Creates a proof-errors removal pre-processor.
     public RemoveProofErrors() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Override

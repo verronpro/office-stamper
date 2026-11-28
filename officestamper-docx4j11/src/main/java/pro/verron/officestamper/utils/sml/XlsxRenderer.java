@@ -9,5 +9,7 @@ package pro.verron.officestamper.utils.sml;
 public class XlsxRenderer extends pro.verron.officestamper.docx.sml.XlsxRenderer {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public XlsxRenderer() {}
+    public XlsxRenderer() {
+        // Empty on purpose: no state to initialize.
+    }
 }

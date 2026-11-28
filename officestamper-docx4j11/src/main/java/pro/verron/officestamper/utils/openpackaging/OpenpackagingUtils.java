@@ -9,5 +9,7 @@ package pro.verron.officestamper.utils.openpackaging;
 public class OpenpackagingUtils extends pro.verron.officestamper.docx.openpackaging.OpenpackagingUtils {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public OpenpackagingUtils() {}
+    public OpenpackagingUtils() {
+        // Empty on purpose: no state to initialize.
+    }
 }

@@ -17,6 +17,7 @@ public class RprLangVisitor
 
     /// Creates an empty visitor.
     public RprLangVisitor() {
+        // Empty on purpose: no state to initialize.
     }
 
     private final List<RPr> rPrs = new ArrayList<>();

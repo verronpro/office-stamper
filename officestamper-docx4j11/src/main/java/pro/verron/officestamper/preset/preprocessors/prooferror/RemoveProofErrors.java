@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.preprocessors.prooferror;
 public class RemoveProofErrors extends pro.verron.officestamper.docx.preset.prooferror.RemoveProofErrors {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public RemoveProofErrors() {}
+    public RemoveProofErrors() {
+        // Empty on purpose: no state to initialize.
+    }
 }

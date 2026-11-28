@@ -26,6 +26,7 @@ public class ExcelStrategy {
 
     /// Default constructor.
     public ExcelStrategy() {
+        // Empty on purpose: no state to initialize.
     }
 
     /// Creates an Excel strategy with the given merge strategy and join key.

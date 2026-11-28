@@ -11,10 +11,14 @@ import java.util.Iterator;
 /// repeat processor) must have their hook tags re-discovered before being rebound to a new context.
 public interface Hooks {
 
+    /// Returns an iterator over the hook tags found in the given part.
+    ///
     /// @param part the part to scan for hook tags
     /// @return an iterator over the hook tags found in the part
     Iterator<Tag> ofHooks(OfficePart part);
 
+    /// Returns an iterator over the hook tags found within the given element's subtree.
+    ///
     /// @param scope the element whose subtree to scan for hook tags
     /// @return an iterator over the hook tags found within the given subtree
     Iterator<Tag> ofHooks(Element scope);

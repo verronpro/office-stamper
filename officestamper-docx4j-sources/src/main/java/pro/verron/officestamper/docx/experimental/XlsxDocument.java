@@ -16,6 +16,9 @@ public final class XlsxDocument implements OfficeDocument {
 
     private final SpreadsheetMLPackage pkg;
 
+    /// Creates a document wrapping the given spreadsheet package.
+    ///
+    /// @param pkg the wrapped SpreadsheetMLPackage
     public XlsxDocument(SpreadsheetMLPackage pkg) {
         this.pkg = pkg;
     }

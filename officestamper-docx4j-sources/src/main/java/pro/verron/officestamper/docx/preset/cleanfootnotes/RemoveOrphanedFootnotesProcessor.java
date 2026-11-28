@@ -24,6 +24,11 @@ import static pro.verron.officestamper.docx.wml.WmlUtils.visitDocument;
 /// @author Joseph Verron
 public class RemoveOrphanedFootnotesProcessor
         implements PostProcessor {
+
+    /// Creates an orphaned-footnotes removal post-processor.
+    public RemoveOrphanedFootnotesProcessor() {
+    }
+
     @Override
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);

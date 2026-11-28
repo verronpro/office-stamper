@@ -9,9 +9,13 @@ import org.jspecify.annotations.Nullable;
 public interface Tag
         extends Element {
 
+    /// Returns the paragraph this tag is anchored in.
+    ///
     /// @return the paragraph this tag is anchored in
     Paragraph paragraph();
 
+    /// Returns the expression carried by this tag.
+    ///
     /// @return the expression carried by this tag (its textual content)
     String expression();
 
@@ -22,9 +26,13 @@ public interface Tag
     /// @return a comment anchored where this tag is anchored
     AnchoredComment asComment();
 
+    /// Returns the value of the `type` attribute, or `null` when absent.
+    ///
     /// @return the value of the `type` attribute, or `null` when absent
     @Nullable String type();
 
+    /// Returns the value of the named attribute, or `null` when absent.
+    ///
     /// @param name the attribute name
     /// @return the value of the named attribute, or `null` when absent
     @Nullable String attribute(String name);

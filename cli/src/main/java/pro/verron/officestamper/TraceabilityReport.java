@@ -17,9 +17,15 @@ public final class TraceabilityReport
     private String data;
     private String template;
 
+    /// Default constructor.
     public TraceabilityReport() {
     }
 
+    /// Creates a report with the given metadata and an empty resolution list.
+    ///
+    /// @param timestamp the timestamp of the stamping run
+    /// @param template  the template path used for the run
+    /// @param data      the data source used for the run
     public TraceabilityReport(
             OffsetDateTime timestamp,
             String template,
@@ -28,7 +34,12 @@ public final class TraceabilityReport
         this(timestamp, template, data, new ArrayList<>());
     }
 
-    /// Default constructor.
+    /// Creates a report with the given metadata and resolutions.
+    ///
+    /// @param timestamp   the timestamp of the stamping run
+    /// @param template    the template path used for the run
+    /// @param data        the data source used for the run
+    /// @param resolutions the placeholder resolutions collected during the run
     public TraceabilityReport(
             OffsetDateTime timestamp,
             String template,
@@ -50,34 +61,58 @@ public final class TraceabilityReport
         resolutions.add(new Resolution(expression, value, contextStack));
     }
 
+    /// Sets the timestamp of the stamping run.
+    ///
+    /// @param timestamp the new timestamp
     public void getTimestamp(OffsetDateTime timestamp) {
         this.timestamp = timestamp;
     }
 
+    /// Sets the data source used for the run.
+    ///
+    /// @param data the new data source
     public void getData(String data) {
         this.data = data;
     }
 
+    /// Sets the template path used for the run.
+    ///
+    /// @param template the new template path
     public void getTemplate(String template) {
         this.template = template;
     }
 
+    /// The resolutions collected so far.
+    ///
+    /// @return an unmodifiable copy of the resolutions collected so far
     public List<Resolution> getResolutions() {
         return List.copyOf(resolutions);
     }
 
+    /// Replaces the resolutions collected so far.
+    ///
+    /// @param resolutions the new resolutions
     public void setResolutions(List<Resolution> resolutions) {
         this.resolutions = List.copyOf(resolutions);
     }
 
+    /// The timestamp of the stamping run.
+    ///
+    /// @return the timestamp of the stamping run
     public OffsetDateTime getTimestamp() {
         return timestamp;
     }
 
+    /// The data source used for the run.
+    ///
+    /// @return the data source used for the run
     public String getData() {
         return data;
     }
 
+    /// The template path used for the run.
+    ///
+    /// @return the template path used for the run
     public String getTemplate() {
         return template;
     }

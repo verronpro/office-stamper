@@ -23,6 +23,11 @@ import static pro.verron.officestamper.docx.wml.WmlUtils.visitDocument;
 /// referenced. It helps keep the pkg clean by eliminating orphaned endnotes.
 public class RemoveOrphanedEndnotesProcessor
         implements PostProcessor {
+
+    /// Creates an orphaned-endnotes removal post-processor.
+    public RemoveOrphanedEndnotesProcessor() {
+    }
+
     @Override
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);

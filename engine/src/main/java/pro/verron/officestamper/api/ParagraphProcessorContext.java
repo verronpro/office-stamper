@@ -27,16 +27,22 @@ public class ParagraphProcessorContext extends ProcessorContext {
         this.paragraph = paragraph;
     }
 
+    /// Returns the paragraph being processed.
+    ///
     /// @return the paragraph being processed
     public Paragraph paragraph() {
         return paragraph;
     }
 
+    /// Returns the table row containing the current paragraph, if any.
+    ///
     /// @return the table row containing the current paragraph, if any
     public Optional<Table.Row> tableRow() {
         return paragraph.parentTableRow();
     }
 
+    /// Returns the table containing the current paragraph, if any.
+    ///
     /// @return the table containing the current paragraph, if any
     public Optional<Table> table() {
         return paragraph.parentTable();

@@ -23,16 +23,22 @@ public class ProcessorContext {
         this.contextTree = contextTree;
     }
 
+    /// Returns the part being processed.
+    ///
     /// @return the part being processed
     public OfficePart part() {
         return part;
     }
 
+    /// Returns the expression being evaluated.
+    ///
     /// @return the expression being evaluated
     public String expression() {
         return expression;
     }
 
+    /// Returns the context tree managing scopes for this context.
+    ///
     /// @return the context tree managing scopes for this context
     public ContextTree contextHolder() {
         return contextTree;

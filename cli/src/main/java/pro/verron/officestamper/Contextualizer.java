@@ -26,7 +26,14 @@ import static java.util.stream.Collectors.toMap;
 import static pro.verron.officestamper.PathUtils.baseName;
 import static pro.verron.officestamper.PathUtils.extension;
 
+/// Contextualizer class that loads data files (csv, properties, html, xml,
+/// json, yaml, xlsx) and converts them into context objects for stamping.
 public class Contextualizer {
+
+    private Contextualizer() {
+        throw new OfficeStamperException("Utility class");
+    }
+
     static Object contextualise(Path path, ExcelStrategy excelStrategy) {
         var extension = extension(path);
         return switch (extension) {

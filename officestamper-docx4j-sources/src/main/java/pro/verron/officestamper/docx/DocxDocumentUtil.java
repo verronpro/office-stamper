@@ -25,6 +25,10 @@ public final class DocxDocumentUtil {
 
     /// Finds the smallest common parent between two objects — the insertable content holder that
     /// contains both (port of the legacy `DocumentUtil.findSmallestCommonParent`).
+    ///
+    /// @param o1 the first object
+    /// @param o2 the second object
+    /// @return the nearest insertable content holder that contains both objects
     @SuppressWarnings("ConstantValue") // QDJVM infers docx4j's unannotated Child.getParent() as non-null; the JAXB back-pointer is genuinely null for detached elements
     public static ContentAccessor findSmallestCommonParent(Object o1, Object o2) {
         var unwrapped = XmlUtils.unwrap(o2);

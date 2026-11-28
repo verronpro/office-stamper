@@ -45,6 +45,7 @@ public class WmlUtils {
     private static final String PRESERVE = "preserve";
     private static final Logger log = LoggerFactory.getLogger(WmlUtils.class);
 
+    /// Not instantiable.
     protected WmlUtils() {
         throw new UtilsException("Utility class shouldn't be instantiated");
     }

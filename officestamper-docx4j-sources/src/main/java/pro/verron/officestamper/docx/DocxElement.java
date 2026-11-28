@@ -21,6 +21,10 @@ public class DocxElement implements Element {
     private final Object value;
     private final DocxPart part;
 
+    /// Creates a new element wrapping the given docx4j object.
+    ///
+    /// @param value the raw docx4j object to wrap
+    /// @param part  the part this element belongs to
     public DocxElement(Object value, DocxPart part) {
         this.value = value;
         this.part = part;
@@ -46,6 +50,8 @@ public class DocxElement implements Element {
         return part;
     }
 
+    /// Returns the raw docx4j object wrapped by the given element.
+    ///
     /// @param element an spi element
     /// @return the raw docx4j object the given element wraps
     /// @throws IllegalArgumentException when the element comes from another provider

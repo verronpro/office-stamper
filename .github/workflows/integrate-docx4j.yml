@@ -64,11 +64,26 @@ jobs:
       - name: Run CI
         # -l keeps the exit code intact (a pipe would mask it); the log is uploaded
         # below on failure because job logs are only downloadable by repository admins.
-        run: mvn -B -ntp -l mvn.log verify -Ddocx4j.version="${{ matrix.docx4j }}"
+        # The 16 parallel matrix legs resolve overlapping Maven Central artifacts and
+        # Central occasionally rate-limits them with HTTP 429, so only that transient
+        # failure is retried; any other failure exits immediately.
+        run: |
+          for attempt in 1 2 3; do
+            if mvn -B -ntp -l mvn.log verify -Ddocx4j.version="${{ matrix.docx4j }}"; then
+              exit 0
+            fi
+            if grep -q "429, reason phrase" mvn.log; then
+              echo "Maven Central rate-limited (HTTP 429), retry $attempt"
+              sleep $((attempt * 30))
+            else
+              exit 1
+            fi
+          done
+          exit 1
 
       - name: Upload build log on failure
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: build-log-docx4j-${{ matrix.docx4j }}
           path: |

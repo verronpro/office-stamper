@@ -12,6 +12,9 @@ import pro.verron.officestamper.api.CommentProcessorContext;
 public class RepeatParagraphProcessor
         extends pro.verron.officestamper.docx.preset.repeat.RepeatParagraphProcessor {
 
+    /// Creates a deprecated shim repeat-paragraph processor.
+    ///
+    /// @param processorContext the processor context to delegate to
     public RepeatParagraphProcessor(CommentProcessorContext processorContext) {
         super(processorContext);
     }

@@ -11,6 +11,9 @@ import org.docx4j.openpackaging.packages.SpreadsheetMLPackage;
 @SuppressWarnings("squid:S2176") // intentional binary-compatibility shim: keeps the legacy simple name
 public class XlsxIterator extends pro.verron.officestamper.docx.sml.XlsxIterator {
 
+    /// Creates a deprecated shim iterating over the given spreadsheet.
+    ///
+    /// @param spreadsheet the spreadsheet to iterate over
     public XlsxIterator(SpreadsheetMLPackage spreadsheet) {
         super(spreadsheet);
     }

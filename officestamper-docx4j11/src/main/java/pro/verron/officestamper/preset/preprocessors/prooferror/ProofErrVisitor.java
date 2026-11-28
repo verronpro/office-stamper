@@ -6,4 +6,8 @@ package pro.verron.officestamper.preset.preprocessors.prooferror;
 /// @deprecated use [pro.verron.officestamper.docx.preset.prooferror.ProofErrVisitor] instead.
 @Deprecated(forRemoval = true)
 @SuppressWarnings("squid:S2176") // intentional binary-compatibility shim: keeps the legacy simple name
-public class ProofErrVisitor extends pro.verron.officestamper.docx.preset.prooferror.ProofErrVisitor {}
+public class ProofErrVisitor extends pro.verron.officestamper.docx.preset.prooferror.ProofErrVisitor {
+
+    /// Binary-compatibility shim constructor, delegating to the superclass constructor.
+    public ProofErrVisitor() {}
+}

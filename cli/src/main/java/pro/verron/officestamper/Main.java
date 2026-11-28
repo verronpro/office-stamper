@@ -12,6 +12,10 @@ import picocli.CommandLine.Command;
         subcommands = {Stamp.class, Preview.class, ReportView.class, Diagnostic.class}
 )
 public class Main {
+    /// Default constructor.
+    public Main() {
+    }
+
     void main(String[] args) {
         var main = new Main();
         var cli = new CommandLine(main);

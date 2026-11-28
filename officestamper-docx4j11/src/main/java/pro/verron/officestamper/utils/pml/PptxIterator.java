@@ -11,6 +11,9 @@ import org.docx4j.openpackaging.packages.PresentationMLPackage;
 @SuppressWarnings("squid:S2176") // intentional binary-compatibility shim: keeps the legacy simple name
 public class PptxIterator extends pro.verron.officestamper.docx.pml.PptxIterator {
 
+    /// Creates a deprecated shim iterating over the given presentation.
+    ///
+    /// @param presentation the presentation to iterate over
     public PptxIterator(PresentationMLPackage presentation) {
         super(presentation);
     }

@@ -27,6 +27,10 @@ import org.docx4j.wml.ContentAccessor;
 public class CommentRemover
         implements PostProcessor {
 
+    /// Creates a comment remover post-processor.
+    public CommentRemover() {
+    }
+
     @Override
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);

@@ -13,9 +13,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /// docx4j 11 implementation of [OfficeDocument].
+///
+/// @param pkg the wrapped WordprocessingMLPackage
 public record DocxDocument(WordprocessingMLPackage pkg) implements OfficeDocument {
 
     /// Loads a document from the given stream.
+    ///
+    /// @param in the stream to read the DOCX from
+    /// @return the loaded document
+    /// @throws IOException if the stream cannot be parsed as a DOCX
     public static DocxDocument load(InputStream in) throws IOException {
         try {
             return new DocxDocument(WordprocessingMLPackage.load(in));

@@ -16,6 +16,10 @@ import static pro.verron.officestamper.docx.wml.WmlUtils.visitDocument;
 public class RemoveLang
         implements PreProcessor {
 
+    /// Creates a remove-lang pre-processor.
+    public RemoveLang() {
+    }
+
     @Override
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);

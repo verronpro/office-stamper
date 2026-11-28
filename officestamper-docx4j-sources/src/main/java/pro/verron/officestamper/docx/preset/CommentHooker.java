@@ -23,6 +23,10 @@ import static pro.verron.officestamper.docx.wml.WmlFactory.newSmartTag;
 public final class CommentHooker
         implements PreProcessor {
 
+    /// Creates a comment hooker pre-processor.
+    public CommentHooker() {
+    }
+
     @Override
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);
@@ -43,6 +47,10 @@ public final class CommentHooker
     /// structure.
     public static class CRSCollector
             extends TraversalUtilVisitor<CommentRangeStart> {
+
+        /// Creates an empty collector.
+        public CRSCollector() {
+        }
 
         private final List<CommentRangeStart> results = new ArrayList<>();
 

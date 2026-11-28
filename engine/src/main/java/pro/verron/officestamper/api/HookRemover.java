@@ -8,11 +8,15 @@ public abstract class HookRemover
 
     private final String element;
 
+    /// Constructs a remover targeting the given smart-tag element name.
+    ///
     /// @param element the name of the smart-tag element to remove
     protected HookRemover(String element) {
         this.element = element;
     }
 
+    /// Returns the name of the smart-tag element this remover targets.
+    ///
     /// @return the name of the smart-tag element this remover targets
     public String element() {
         return element;

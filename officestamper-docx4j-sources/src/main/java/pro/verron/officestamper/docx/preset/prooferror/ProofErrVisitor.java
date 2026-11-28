@@ -11,6 +11,11 @@ import java.util.List;
 /// collection of encountered elements.
 public class ProofErrVisitor
         extends TraversalUtilVisitor<ProofErr> {
+
+    /// Creates an empty visitor.
+    public ProofErrVisitor() {
+    }
+
     private final List<ProofErr> proofErrs = new ArrayList<>();
 
     @Override

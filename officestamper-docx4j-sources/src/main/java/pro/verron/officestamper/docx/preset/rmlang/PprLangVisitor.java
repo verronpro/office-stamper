@@ -7,8 +7,14 @@ import org.docx4j.wml.ParaRPr;
 import java.util.ArrayList;
 import java.util.List;
 
+/// Collects paragraph run properties carrying a language attribute during document traversal.
 public class PprLangVisitor
         extends TraversalUtilVisitor<P> {
+
+    /// Creates an empty visitor.
+    public PprLangVisitor() {
+    }
+
     private final List<ParaRPr> paraRPrs = new ArrayList<>();
 
     @Override
@@ -22,6 +28,9 @@ public class PprLangVisitor
         paraRPrs.add(elementRPr);
     }
 
+    /// Returns the paragraph run properties collected so far.
+    ///
+    /// @return the list of collected [ParaRPr]
     public List<ParaRPr> getParaPrs() {
         return paraRPrs;
     }

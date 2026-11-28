@@ -31,6 +31,7 @@ public class ExperimentalStampers {
     private static final OfficeStamper DOCX_STAMPER =
             OfficeStampers.docxStamper(OfficeStamperConfigurations.full());
 
+    /// Not instantiable.
     protected ExperimentalStampers() {
         throw new OfficeStamperException("ExperimentalStampers cannot be instantiated");
     }

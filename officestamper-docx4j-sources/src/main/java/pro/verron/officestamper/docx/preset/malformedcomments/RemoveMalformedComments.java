@@ -38,6 +38,10 @@ public class RemoveMalformedComments
         implements PreProcessor {
     private static final Logger log = LoggerFactory.getLogger(RemoveMalformedComments.class);
 
+    /// Creates a malformed-comments removal pre-processor.
+    public RemoveMalformedComments() {
+    }
+
     @Override
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);

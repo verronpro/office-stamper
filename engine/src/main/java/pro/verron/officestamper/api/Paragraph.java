@@ -31,9 +31,13 @@ public interface Paragraph {
     /// @param insert the insert whose elements replace the section
     void replace(Element start, Element end, Insert insert);
 
+    /// Returns the text content of this paragraph.
+    ///
     /// @return the text content of this paragraph
     String asString();
 
+    /// Returns the mutable content of this paragraph.
+    ///
     /// @return the mutable content of this paragraph
     Content content();
 
@@ -42,12 +46,18 @@ public interface Paragraph {
     /// @param consumer the consumer applied to each content element
     void apply(Consumer<Element> consumer);
 
+    /// Returns the comments anchored in this paragraph.
+    ///
     /// @return the comments anchored in this paragraph
     Collection<Comment> getComments();
 
+    /// Returns the parent table row of this paragraph, if it is inside a table row.
+    ///
     /// @return the parent table row of this paragraph, if it is inside a table row
     Optional<Table.Row> parentTableRow();
 
+    /// Returns the parent table of this paragraph, if it is inside a table.
+    ///
     /// @return the parent table of this paragraph, if it is inside a table
     Optional<Table> parentTable();
 }

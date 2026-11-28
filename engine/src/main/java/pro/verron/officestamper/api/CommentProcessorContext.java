@@ -29,11 +29,15 @@ public class CommentProcessorContext extends ParagraphProcessorContext {
         this.comment = comment;
     }
 
+    /// Returns the anchored comment associated with this context.
+    ///
     /// @return the anchored comment associated with this context
     public AnchoredComment comment() {
         return comment;
     }
 
+    /// Returns an iterator over the content between the anchored comment's range markers.
+    ///
     /// @return an iterator over the content between the anchored comment's range markers (the
     ///         fine-grained, provider-native slice — runs between the anchors, anchors excluded)
     public Iterator<Element> contentIterator() {

@@ -30,6 +30,12 @@ public class ExcelStamper
         return doc;
     }
 
+    /// Stamps the given Excel template, replacing variable expressions with values from the context.
+    ///
+    /// @param template the template to stamp
+    /// @param context  the context object holding the variable values
+    /// @return the stamped template
+    /// @throws OfficeStamperException when stamping fails
     public SpreadsheetMLPackage stamp(SpreadsheetMLPackage template, Object context)
             throws OfficeStamperException {
         var paragraphs = ExcelCollector.collect(template, CTRst.class);

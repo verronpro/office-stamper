@@ -56,12 +56,18 @@ public interface DocxHook
         result.add(new TagHook(part, tag));
     }
 
+    /// Returns whether the tag has already been processed by a previous hook pass.
+    ///
+    /// @param tag the tag to inspect
     /// @return `true` when the tag has already been processed by a previous hook pass
     static boolean executed(Tag tag) {
         return "executed".equals(tag.attribute("status"));
     }
 
     /// Normalizes the context attribute of the tag: absent or non-numeric values resolve to "0".
+    ///
+    /// @param tag the tag whose context attribute to normalize
+    /// @return the normalized context key
     static String contextKey(Tag tag) {
         var value = tag.attribute("context");
         if (value == null) return "0";

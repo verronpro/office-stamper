@@ -25,6 +25,7 @@ import java.util.function.Supplier;
 /// Utility class for working with Open Packaging documents. This class provides methods to load and export Word
 /// documents using DOCX4J
 public class OpenpackagingUtils {
+    /// Not instantiable.
     protected OpenpackagingUtils() {
         throw new UtilsException("Utility class shouldn't be instantiated");
     }

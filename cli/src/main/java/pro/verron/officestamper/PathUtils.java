@@ -10,7 +10,13 @@ import java.nio.file.Path;
 
 import static java.nio.file.Files.newOutputStream;
 
+/// Utility class for path and stream handling in the CLI.
 public class PathUtils {
+
+    private PathUtils() {
+        throw new OfficeStamperException("Utility class");
+    }
+
     static String baseName(Path f) {
         var fileName = f.getFileName();
         var base = fileName.toString();

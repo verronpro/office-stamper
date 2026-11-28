@@ -13,6 +13,10 @@ import pro.verron.officestamper.api.OfficeStamper;
 public class DocxStamperProvider
         implements OfficeStamper {
 
+    /// Creates the docx4j 11 ServiceLoader provider.
+    public DocxStamperProvider() {
+    }
+
     private final OfficeStamper delegate =
             pro.verron.officestamper.preset.OfficeStampers.docxStamper(DocxOfficeStampers.full());
 

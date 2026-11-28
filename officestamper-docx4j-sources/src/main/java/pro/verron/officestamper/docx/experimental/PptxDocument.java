@@ -16,6 +16,9 @@ public final class PptxDocument implements OfficeDocument {
 
     private final PresentationMLPackage pkg;
 
+    /// Creates a document wrapping the given presentation package.
+    ///
+    /// @param pkg the wrapped PresentationMLPackage
     public PptxDocument(PresentationMLPackage pkg) {
         this.pkg = pkg;
     }

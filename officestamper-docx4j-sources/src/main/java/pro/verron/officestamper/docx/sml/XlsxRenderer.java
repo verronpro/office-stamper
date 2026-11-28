@@ -10,6 +10,7 @@ import static java.util.stream.Collectors.joining;
 /// convert Excel spreadsheets into human-readable formats.
 public class XlsxRenderer {
 
+    /// Not instantiable.
     protected XlsxRenderer() {
         throw new IllegalStateException("Utility class");
     }

@@ -11,6 +11,9 @@ import org.docx4j.wml.ContentAccessor;
 @SuppressWarnings("squid:S2176") // intentional binary-compatibility shim: keeps the legacy simple name
 public class DocxIterator extends pro.verron.officestamper.docx.wml.DocxIterator {
 
+    /// Creates a deprecated shim iterating over the given content accessor.
+    ///
+    /// @param contentAccessor the content tree to iterate over
     public DocxIterator(ContentAccessor contentAccessor) {
         super(contentAccessor);
     }

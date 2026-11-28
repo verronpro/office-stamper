@@ -13,6 +13,10 @@ import java.util.Objects;
 public class SimilarRunVisitor
         extends TraversalUtilVisitor<R> {
 
+    /// Creates an empty visitor.
+    public SimilarRunVisitor() {
+    }
+
     private final List<List<R>> similarStyleRuns = new ArrayList<>();
 
 

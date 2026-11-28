@@ -21,21 +21,34 @@ import java.util.List;
 public interface AnchoredComment
         extends Comment {
 
+    /// Returns the expression carried by this comment.
+    ///
     /// @return the expression carried by this comment
     String expression();
 
+    /// Returns the paragraph this comment is anchored in.
+    ///
     /// @return the paragraph this comment is anchored in
     Paragraph paragraph();
 
+    /// Returns the element marking the start of this comment's range.
+    ///
     /// @return the element marking the start of this comment's range
     Element startAnchor();
 
+    /// Returns the element marking the end of this comment's range.
+    ///
     /// @return the element marking the end of this comment's range
     Element endAnchor();
 
+    /// Returns the elements between this comment's range anchors.
+    ///
     /// @return the elements between this comment's range anchors
     List<Element> elements();
 
+    /// Returns a fine-grained iterator over the provider-native content strictly between this
+    /// comment's range anchors.
+    ///
     /// @return a fine-grained iterator over the provider-native content strictly between this
     ///         comment's range anchors (the words slice: nested runs between the markers, markers
     ///         excluded) — the removal granularity of the words-level display conditions

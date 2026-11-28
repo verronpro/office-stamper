@@ -29,6 +29,9 @@ public class ImageResolver
 
     private final boolean deduplicate;
 
+    /// Creates an image resolver.
+    ///
+    /// @param deduplicate whether identical images should be embedded once and reused
     public ImageResolver(boolean deduplicate) {
         this.deduplicate = deduplicate;
     }

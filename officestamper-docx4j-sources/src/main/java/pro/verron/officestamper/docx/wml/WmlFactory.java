@@ -28,6 +28,7 @@ import static java.util.stream.Collectors.toCollection;
 public class WmlFactory {
     private static final Random RANDOM = new Random();
 
+    /// Not instantiable.
     protected WmlFactory() {
         throw new UtilsException("Utility class shouldn't be instantiated");
     }

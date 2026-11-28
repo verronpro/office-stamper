@@ -10,6 +10,9 @@ package pro.verron.officestamper.preset.resolvers.image;
 public class ImageResolver
         extends pro.verron.officestamper.docx.preset.resolvers.image.ImageResolver {
 
+    /// Creates a deprecated shim image resolver.
+    ///
+    /// @param deduplicate whether identical images should be embedded once and reused
     public ImageResolver(boolean deduplicate) {
         super(deduplicate);
     }

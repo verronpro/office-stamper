@@ -7,18 +7,28 @@ import java.util.List;
 /// library types.
 public interface OfficePart {
 
+    /// Returns the part name.
+    ///
     /// @return the part name
     String name();
 
+    /// Returns a live, mutable view of the content tree of this part.
+    ///
     /// @return a live, mutable view of the content tree of this part
     Content content();
 
+    /// Returns the comments declared in this part.
+    ///
     /// @return the comments declared in this part
     List<Comment> comments();
 
+    /// Returns the document this part belongs to.
+    ///
     /// @return the document this part belongs to
     OfficeDocument document();
 
+    /// Returns the hook and comment discovery service for this part.
+    ///
     /// @return the hook and comment discovery service for this part
     Hooks hooks();
 
@@ -27,6 +37,8 @@ public interface OfficePart {
     /// The factory lives on the part rather than on the engine so that replacement content is
     /// always created by the same provider that owns the part being modified — resolvers and
     /// exception resolvers never build elements themselves.
+    ///
+    /// @return a factory creating format-native elements bound to this document
     ElementFactory factory();
 
     /// Returns the native representation of this part, for processors that implement

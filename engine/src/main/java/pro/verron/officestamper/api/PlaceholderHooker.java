@@ -17,12 +17,16 @@ public abstract class PlaceholderHooker
 
     private final Map<String, String> elementByOpening;
 
+    /// Constructs a hooker with a single opening delimiter.
+    ///
     /// @param opening the literal opening delimiter (e.g. `${` or `#{`); must end with `{`
     /// @param element the smart-tag element name to wrap matching placeholders with
     protected PlaceholderHooker(String opening, String element) {
         this(Map.of(opening, element));
     }
 
+    /// Constructs a hooker with several opening delimiters.
+    ///
     /// @param elementByOpening the smart-tag element name for each literal opening delimiter; every delimiter must end
     ///         with an opening brace
     protected PlaceholderHooker(Map<String, String> elementByOpening) {
@@ -32,6 +36,8 @@ public abstract class PlaceholderHooker
         }
     }
 
+    /// Returns the smart-tag element name for each opening delimiter.
+    ///
     /// @return the smart-tag element name for each opening delimiter
     public Map<String, String> elementByOpening() {
         return elementByOpening;

@@ -18,6 +18,7 @@ import java.io.ByteArrayInputStream;
 /// in runtime [UtilsException] for easier handling.
 public class OpenpackagingFactory {
 
+    /// Not instantiable.
     protected OpenpackagingFactory() {
         throw new UtilsException("Utility class shouldn't be instantiated");
     }

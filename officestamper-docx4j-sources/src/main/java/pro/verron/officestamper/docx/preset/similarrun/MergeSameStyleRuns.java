@@ -20,6 +20,10 @@ import java.util.LinkedHashSet;
 public class MergeSameStyleRuns
         implements PreProcessor {
 
+    /// Creates a merge-same-style-runs pre-processor.
+    public MergeSameStyleRuns() {
+    }
+
     @Override
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);

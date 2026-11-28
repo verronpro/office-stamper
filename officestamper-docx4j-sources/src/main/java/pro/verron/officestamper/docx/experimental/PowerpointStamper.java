@@ -37,6 +37,12 @@ public class PowerpointStamper
         return doc;
     }
 
+    /// Stamps the given PowerPoint template, replacing variable expressions with values from the context.
+    ///
+    /// @param template the template to stamp
+    /// @param context  the context object holding the variable values
+    /// @return the stamped template
+    /// @throws OfficeStamperException when stamping fails
     public PresentationMLPackage stamp(PresentationMLPackage template, Object context)
             throws OfficeStamperException {
         try {

@@ -23,10 +23,15 @@ import static java.nio.file.StandardWatchEventKinds.OVERFLOW;
 import static java.time.OffsetDateTime.now;
 import static pro.verron.officestamper.TemplateKind.WORD;
 
+/// Stamp subcommand that stamps a template document with context data.
 @Command(name = "stamp")
 public class Stamp implements Runnable {
 
     private static final Logger logger = LoggerFactory.getLogger(Main.class);
+
+    /// Default constructor.
+    public Stamp() {
+    }
 
     @Option(
             names = {"-t", "--template"},

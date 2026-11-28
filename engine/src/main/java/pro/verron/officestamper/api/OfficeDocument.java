@@ -8,9 +8,13 @@ import java.util.List;
 /// A provider (e.g. for docx4j 11 or 17) supplies the concrete implementation.
 public interface OfficeDocument {
 
+    /// Returns the main part of this document.
+    ///
     /// @return the main part of this document (e.g. the word/document.xml part)
     OfficePart mainPart();
 
+    /// Returns all parts of this document.
+    ///
     /// @return all parts of this document
     List<OfficePart> parts();
 

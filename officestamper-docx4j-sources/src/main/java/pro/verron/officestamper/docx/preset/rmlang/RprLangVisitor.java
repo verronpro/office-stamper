@@ -14,6 +14,11 @@ import java.util.List;
 /// can be used for further processing or analysis of document formatting.
 public class RprLangVisitor
         extends TraversalUtilVisitor<R> {
+
+    /// Creates an empty visitor.
+    public RprLangVisitor() {
+    }
+
     private final List<RPr> rPrs = new ArrayList<>();
 
     @Override

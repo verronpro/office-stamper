@@ -18,6 +18,10 @@ import static pro.verron.officestamper.docx.wml.WmlUtils.visitDocument;
 public class RemoveProofErrors
         implements PreProcessor {
 
+    /// Creates a proof-errors removal pre-processor.
+    public RemoveProofErrors() {
+    }
+
     @Override
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);

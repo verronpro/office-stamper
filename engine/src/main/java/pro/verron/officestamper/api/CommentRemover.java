@@ -5,4 +5,8 @@ package pro.verron.officestamper.api;
 /// The concrete, library-specific traversal is supplied by a provider (R2-3).
 public abstract class CommentRemover
         implements PostProcessor {
+
+    /// Constructor for subclasses.
+    protected CommentRemover() {
+    }
 }

@@ -19,6 +19,11 @@ import static java.util.Optional.ofNullable;
 /// and plain string constants, so any flavor implementation can reuse it.
 public class ImgUtils {
 
+    /// Not instantiable.
+    private ImgUtils() {
+        throw new UtilsException("Utility class shouldn't be instantiated");
+    }
+
     private static final Logger log = LoggerFactory.getLogger(ImgUtils.class);
 
     /// MIME content types of the image formats office-stamper supports.

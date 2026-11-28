@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.preprocessors.malformedcomments;
 public class RemoveMalformedComments extends pro.verron.officestamper.docx.preset.malformedcomments.RemoveMalformedComments {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public RemoveMalformedComments() {}
+    public RemoveMalformedComments() {
+        // Empty on purpose: no state to initialize.
+    }
 }

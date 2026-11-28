@@ -14,6 +14,7 @@ import picocli.CommandLine.Command;
 public class Main {
     /// Default constructor.
     public Main() {
+        // Empty on purpose: no state to initialize.
     }
 
     void main(String[] args) {

@@ -9,5 +9,7 @@ package pro.verron.officestamper.utils.wml;
 public class WmlUtils extends pro.verron.officestamper.docx.wml.WmlUtils {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public WmlUtils() {}
+    public WmlUtils() {
+        // Empty on purpose: no state to initialize.
+    }
 }

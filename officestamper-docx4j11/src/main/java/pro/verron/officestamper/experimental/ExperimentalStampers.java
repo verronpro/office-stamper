@@ -9,5 +9,7 @@ package pro.verron.officestamper.experimental;
 public class ExperimentalStampers extends pro.verron.officestamper.docx.experimental.ExperimentalStampers {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public ExperimentalStampers() {}
+    public ExperimentalStampers() {
+        // Empty on purpose: no state to initialize.
+    }
 }

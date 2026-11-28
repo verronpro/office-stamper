@@ -15,6 +15,7 @@ public class SimilarRunVisitor
 
     /// Creates an empty visitor.
     public SimilarRunVisitor() {
+        // Empty on purpose: no state to initialize.
     }
 
     private final List<List<R>> similarStyleRuns = new ArrayList<>();

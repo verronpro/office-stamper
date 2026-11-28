@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.postprocessors.cleanfootnotes;
 public class RemoveOrphanedFootnotesProcessor extends pro.verron.officestamper.docx.preset.cleanfootnotes.RemoveOrphanedFootnotesProcessor {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public RemoveOrphanedFootnotesProcessor() {}
+    public RemoveOrphanedFootnotesProcessor() {
+        // Empty on purpose: no state to initialize.
+    }
 }

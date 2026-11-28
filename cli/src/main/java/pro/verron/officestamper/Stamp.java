@@ -31,6 +31,7 @@ public class Stamp implements Runnable {
 
     /// Default constructor.
     public Stamp() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Option(

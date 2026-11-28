@@ -13,6 +13,7 @@ public class PprLangVisitor
 
     /// Creates an empty visitor.
     public PprLangVisitor() {
+        // Empty on purpose: no state to initialize.
     }
 
     private final List<ParaRPr> paraRPrs = new ArrayList<>();

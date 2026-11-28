@@ -14,6 +14,7 @@ public class ProofErrVisitor
 
     /// Creates an empty visitor.
     public ProofErrVisitor() {
+        // Empty on purpose: no state to initialize.
     }
 
     private final List<ProofErr> proofErrs = new ArrayList<>();

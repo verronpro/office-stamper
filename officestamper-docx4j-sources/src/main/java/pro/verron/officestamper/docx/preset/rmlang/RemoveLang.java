@@ -18,6 +18,7 @@ public class RemoveLang
 
     /// Creates a remove-lang pre-processor.
     public RemoveLang() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Override

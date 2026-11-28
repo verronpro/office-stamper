@@ -13,6 +13,7 @@ public class NoteRefsVisitor
 
     /// Creates an empty visitor.
     public NoteRefsVisitor() {
+        // Empty on purpose: no state to initialize.
     }
 
     private final SortedSet<BigInteger> ids = new TreeSet<>();

@@ -8,5 +8,6 @@ public abstract class CommentHooker
 
     /// Constructor for subclasses.
     protected CommentHooker() {
+        // Empty on purpose: no state to initialize.
     }
 }

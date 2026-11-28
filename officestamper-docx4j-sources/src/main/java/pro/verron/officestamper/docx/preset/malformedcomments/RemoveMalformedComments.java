@@ -40,6 +40,7 @@ public class RemoveMalformedComments
 
     /// Creates a malformed-comments removal pre-processor.
     public RemoveMalformedComments() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Override

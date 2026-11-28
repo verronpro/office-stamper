@@ -26,6 +26,7 @@ public class RemoveOrphanedEndnotesProcessor
 
     /// Creates an orphaned-endnotes removal post-processor.
     public RemoveOrphanedEndnotesProcessor() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Override

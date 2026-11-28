@@ -9,5 +9,7 @@ package pro.verron.officestamper.preset.preprocessors.similarrun;
 public class MergeSameStyleRuns extends pro.verron.officestamper.docx.preset.similarrun.MergeSameStyleRuns {
 
     /// Binary-compatibility shim constructor, delegating to the superclass constructor.
-    public MergeSameStyleRuns() {}
+    public MergeSameStyleRuns() {
+        // Empty on purpose: no state to initialize.
+    }
 }

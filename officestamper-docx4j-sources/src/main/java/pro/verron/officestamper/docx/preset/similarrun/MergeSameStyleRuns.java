@@ -22,6 +22,7 @@ public class MergeSameStyleRuns
 
     /// Creates a merge-same-style-runs pre-processor.
     public MergeSameStyleRuns() {
+        // Empty on purpose: no state to initialize.
     }
 
     @Override

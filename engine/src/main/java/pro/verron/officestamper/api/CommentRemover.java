@@ -8,5 +8,6 @@ public abstract class CommentRemover
 
     /// Constructor for subclasses.
     protected CommentRemover() {
+        // Empty on purpose: no state to initialize.
     }
 }

@@ -60,10 +60,7 @@ jobs:
       - name: 'Qodana Scan'
         uses: JetBrains/qodana-action@v2026.1.3
         with:
-          args: |
-            --baseline,qodana.sarif.json,
-            --linter,qodana-jvm-community,
-            --within-docker,false
+          args: --baseline qodana.sarif.json --linter qodana-jvm-community --within-docker false
         env:
           QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
 

@@ -10,6 +10,8 @@ import pro.verron.officestamper.api.OfficePart;
 /// that resolves null objects by creating a run with a default text value.
 ///
 /// @author Joseph Verron
+/// @param defaultValue the text used for the replacement run when the
+///         resolved object is null
 /// @since 1.6.7
 public record Null2DefaultResolver(String defaultValue)
         implements ObjectResolver {

@@ -28,9 +28,10 @@ If applicable, add screenshots to help explain your problem.
  - OS: [e.g. Windows 11]
  - Java version: [e.g. 1.8, 9, 11, 18, etc]
  - docx editor: [e.g. MS Word, Google Dox, LibreOffice, etc]
- - docx4j version: 
+ - docx4j version:
 - office-stamper version [e.g. 22]
 
 **Additional context**
 Add any other context about the problem here.
 Notably you can attach the file to stamp if the problems come from a file.
+

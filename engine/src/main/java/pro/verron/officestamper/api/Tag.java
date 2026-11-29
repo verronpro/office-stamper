@@ -2,6 +2,8 @@ package pro.verron.officestamper.api;
 
 import org.jspecify.annotations.Nullable;
 
+import java.util.Optional;
+
 /// A hook tag anchored in a paragraph: the mechanism the engine uses to mark placeholders and
 /// comment processors inside a document, and to track their execution state through attributes.
 ///
@@ -19,13 +21,19 @@ public interface Tag
     /// @return the expression carried by this tag (its textual content)
     String expression();
 
-    /// Creates a comment-shaped object for this tag's expression, so that comment processors can
-    /// also process inline hook tags. The created markers are not attached to the document; the
-    /// processor flow operates on the tag's own content.
+    /// Returns the comment embedded in this tag's own content, if any: a `CommentRangeStart`
+    /// element inside the tag resolves to the fully-anchored comment it starts.
     ///
-    /// @return a comment anchored where this tag is anchored
-    AnchoredComment asComment();
+    /// @return the comment embedded in this tag, or an empty optional when the tag carries no
+    ///         embedded comment range (or it cannot resolve)
+    Optional<AnchoredComment> embeddedComment();
 
+    /// Creates a detached, comment-shaped object carrying this tag's expression, for dispatching
+    /// comment processors on inline hook tags that have no embedded comment. The created marker is
+    /// not attached to the document; the processor flow operates on the tag's own content.
+    ///
+    /// @return a skeleton comment anchored where this tag is anchored
+    AnchoredComment skeletonComment();
     /// Returns the value of the `type` attribute, or `null` when absent.
     ///
     /// @return the value of the `type` attribute, or `null` when absent

@@ -13,6 +13,7 @@ import pro.verron.officestamper.docx.wml.WmlUtils;
 
 import java.math.BigInteger;
 import java.util.Objects;
+import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 /// docx4j 11 implementation of [Tag]: an `officestamper` smart tag run.
@@ -39,16 +40,19 @@ final class DocxTag
     }
 
     @Override
-    public AnchoredComment asComment() {
+    public Optional<AnchoredComment> embeddedComment() {
         var rangeStart = tag().getContent()
                               .stream()
                               .filter(CommentRangeStart.class::isInstance)
                               .map(CommentRangeStart.class::cast)
                               .findFirst();
-        if (rangeStart.isPresent()) {
-            var resolved = DocxHooks.resolve(owner(), rangeStart.get());
-            if (resolved != null) return resolved;
-        }
+        if (rangeStart.isEmpty()) return Optional.empty();
+        var resolved = DocxHooks.resolve(owner(), rangeStart.get());
+        return Optional.ofNullable(resolved);
+    }
+
+    @Override
+    public AnchoredComment skeletonComment() {
         return DocxAnchoredComment.create(owner(), (ContentAccessor) tag().getParent(), expression(),
                 BigInteger.ZERO);
     }

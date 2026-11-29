@@ -65,15 +65,16 @@ jobs:
         # -l keeps the exit code intact (a pipe would mask it); the log is uploaded
         # below on failure because job logs are only downloadable by repository admins.
         # The 16 parallel matrix legs resolve overlapping Maven Central artifacts and
-        # Central occasionally rate-limits them with HTTP 429, so only that transient
-        # failure is retried; any other failure exits immediately.
+        # Central transiently fails some of them: HTTP 429 rate limiting, artifact
+        # descriptors that fail to resolve once, or dropped connections. Those
+        # transient failures are retried; any other failure exits immediately.
         run: |
           for attempt in 1 2 3; do
             if mvn -B -ntp -l mvn.log verify -Ddocx4j.version="${{ matrix.docx4j }}"; then
               exit 0
             fi
-            if grep -q "429, reason phrase" mvn.log; then
-              echo "Maven Central rate-limited (HTTP 429), retry $attempt"
+            if grep -qE "429, reason phrase|Too Many Requests|Failed to read artifact descriptor|Unresolveable build extension|Could not resolve dependencies|connect timed out|Connection reset|Read timed out" mvn.log; then
+              echo "Transient Maven Central failure, retry $attempt"
               sleep $((attempt * 30))
             else
               exit 1

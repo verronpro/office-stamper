@@ -124,6 +124,16 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.15.0</version>
+                    <configuration>
+                        <!-- The module descriptors carry qualified exports to the
+                             provider modules and their test modules, which are compiled
+                             after (or only at test time) and therefore cannot be on the
+                             compile-time module graph; javac warns "module not found"
+                             for each export target under the [module] lint category. -->
+                        <compilerArgs>
+                            <arg>-Xlint:-module</arg>
+                        </compilerArgs>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -136,6 +146,13 @@
                     <version>3.12.0</version>
                     <configuration>
                         <stylesheetfile>${project.build.directory}/unpacked-css/css/javadoc.css</stylesheetfile>
+                        <!-- The module descriptors carry qualified exports to the provider
+                             modules and their test modules, which are not on the javadoc
+                             module path; documenting the classes without the descriptors
+                             keeps the same API docs without "module not found" warnings. -->
+                        <sourceFileExcludes>
+                            <sourceFileExclude>**/module-info.java</sourceFileExclude>
+                        </sourceFileExcludes>
                     </configuration>
                     <executions>
                         <execution>

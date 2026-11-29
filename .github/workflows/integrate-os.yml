@@ -42,4 +42,35 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      - run: mvn -B -ntp verify
+      - name: Run CI
+        # -l keeps the exit code intact (a pipe would mask it); the log is uploaded
+        # below on failure because job logs are only downloadable by repository admins.
+        # Maven Central transiently fails resolution: HTTP 429 rate limiting, artifact
+        # descriptors that fail to resolve once, or dropped connections. Those
+        # transient failures are retried; any other failure exits immediately.
+        # shell: bash so the retry loop also runs on the windows-latest leg.
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if mvn -B -ntp -l mvn.log verify; then
+              exit 0
+            fi
+            if grep -qE "429, reason phrase|Too Many Requests|Failed to read artifact descriptor|Unresolveable build extension|Could not resolve dependencies|connect timed out|Connection reset|Read timed out" mvn.log; then
+              echo "Transient Maven Central failure, retry $attempt"
+              sleep $((attempt * 30))
+            else
+              exit 1
+            fi
+          done
+          exit 1
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: build-log-${{ matrix.os }}
+          path: |
+            mvn.log
+            **/target/surefire-reports/**
+          if-no-files-found: ignore
+          retention-days: 14

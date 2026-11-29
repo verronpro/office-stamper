@@ -33,8 +33,8 @@ public interface DocxHook
 
     /// Resolves the hooks of the given part into executable hook instances.
     ///
-    /// A type=processor tag resolves its anchored comment through the provider (`tag.asComment()`
-    /// reads the comment range start embedded in the tag's own content — the legacy
+    /// A type=processor tag resolves its anchored comment through its own content
+    /// (`Tag#embeddedComment` reads the comment range start embedded in the tag — the legacy
     /// `newCommentHook` path); no identity matching is involved, so the resolution
     /// does not depend on JAXB parent back-pointers.
     ///
@@ -49,7 +49,7 @@ public interface DocxHook
 
     private static void asHook(OfficePart part, Tag tag, List<DocxHook> result) {
         if ("processor".equals(tag.type())) {
-            var comment = tag.asComment();
+            var comment = tag.embeddedComment().orElseGet(tag::skeletonComment);
             result.add(new CommentHook(part, tag, comment));
             return;
         }

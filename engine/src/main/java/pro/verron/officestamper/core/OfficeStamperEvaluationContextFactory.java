@@ -40,14 +40,15 @@ public final class OfficeStamperEvaluationContextFactory {
 
     /// Creates an evaluation context.
     ///
-    /// Comment processors are instantiated and registered as invokers only when the context is
-    /// comment-anchored ([CommentProcessorContext]) — both hook kinds pass one, since inline
-    /// hook tags carry a comment-shaped object by contract ([Tag#asComment]).
+    /// Comment processors are instantiated and registered as invokers for the given context;
+    /// both hook kinds pass a [CommentProcessorContext], since inline hook tags carry a
+    /// comment-shaped object (the tag's embedded comment, or a detached skeleton comment when
+    /// it has none).
     ///
-    /// @param processorContext the processor context.
+    /// @param processorContext the comment-anchored processor context.
     /// @param branch           the context branch.
     /// @return the evaluation context.
-    public EvaluationContext create(ProcessorContext processorContext, ContextBranch branch) {
+    public EvaluationContext create(CommentProcessorContext processorContext, ContextBranch branch) {
         var ec = contextFactory.create(branch);
         var invokerStream = Stream.of(processorInvokers(processorContext),
                                       streamInvokersFromClass(interfaceFunctions),
@@ -57,9 +58,8 @@ public final class OfficeStamperEvaluationContextFactory {
         return new UnionEvaluationContext(ec, invokers);
     }
 
-    private Stream<Invoker> processorInvokers(ProcessorContext processorContext) {
-        if (!(processorContext instanceof CommentProcessorContext commentContext)) return Stream.empty();
-        var processors = instantiate(commentProcessors, commentContext);
+    private Stream<Invoker> processorInvokers(CommentProcessorContext processorContext) {
+        var processors = instantiate(commentProcessors, processorContext);
         return streamInvokersFromClass(processors);
     }
 

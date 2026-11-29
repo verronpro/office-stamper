@@ -30,9 +30,10 @@ public class TagHook
         var contextKey = DocxHook.contextKey(tag);
         var contextStack = contextRoot.find(contextKey);
         log.trace("Tag '{}' contextKey={} branch={}", expression, contextKey, contextStack);
-        // The tag's comment-shaped object lets comment processors also process inline hook tags
-        // (Tag.asComment always provides one, synthesised from the tag's own content when needed).
-        var processorContext = new CommentProcessorContext(part, paragraph, tag.asComment(), expression, contextStack);
+        // The tag's comment-shaped object lets comment processors also process inline hook tags:
+        // the embedded comment when the tag has one, a detached skeleton otherwise.
+        var comment = tag.embeddedComment().orElseGet(tag::skeletonComment);
+        var processorContext = new CommentProcessorContext(part, paragraph, comment, expression, contextStack);
         var evaluationContext = evaluationContextFactory.create(processorContext, contextStack);
         var engine = engineFactory.create(processorContext);
         var tagType = tag.type();

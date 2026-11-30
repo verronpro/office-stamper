@@ -27,6 +27,11 @@ public final class XmlSplicer {
     /// elements. The insert's explicit run properties are applied to the inserted runs; when it
     /// carries none, the properties of the first affected run are cloned onto them, preserving
     /// the replaced text's formatting.
+    ///
+    /// @param paragraph the paragraph whose canonical text is spliced
+    /// @param from the inclusive start offset of the span, in canonical text coordinates
+    /// @param to the exclusive end offset of the span, in canonical text coordinates
+    /// @param insert the replacement content, carrying optional explicit run properties
     static void replaceSpan(
             org.w3c.dom.Element paragraph,
             int from,
@@ -39,6 +44,11 @@ public final class XmlSplicer {
 
     /// Runs the same splice with pre-built replacement nodes (e.g. a hook smart tag); the
     /// formatting of the first affected run is cloned onto the inserted runs.
+    ///
+    /// @param paragraph the paragraph whose canonical text is spliced
+    /// @param from the inclusive start offset of the span, in canonical text coordinates
+    /// @param to the exclusive end offset of the span, in canonical text coordinates
+    /// @param newNodes the replacement nodes to insert
     public static void replaceSpan(
             org.w3c.dom.Element paragraph,
             int from,
@@ -71,25 +81,54 @@ public final class XmlSplicer {
     ) {
         var dom = paragraph.getOwnerDocument();
         var units = collectUnits(paragraph);
-        Unit first = null;
-        Unit last = null;
-        for (var unit : units) {
-            if (unit.end() > from && unit.start() < to) {
-                if (first == null) first = unit;
-                last = unit;
-            }
-        }
+        var first = firstOverlap(units, from, to);
         if (first == null) throw new OfficeStamperException(
                 "The span to replace is not backed by any run of the paragraph");
         var insertionParent = first.node()
                                     .getParentNode();
         if (insertionParent == null) throw new OfficeStamperException(
                 "The run carrying the span is not attached to the document");
+        var last = lastOverlap(units, from, to);
+        if (last == null) throw new OfficeStamperException(
+                "The span to replace is not backed by any run of the paragraph");
 
         // Units kept with trimmed text: the first carries the text before the span, the last the
         // text after it (the last of a single-unit span is split via a fresh suffix run).
         var keepFirst = from > first.start();
         var keepLast = last != first && to < last.end();
+        var suffix = trim(dom, first, last, from, to, keepFirst, keepLast);
+        removeCovered(units, from, to, first, keepFirst, last, keepLast);
+        insert(dom, insertionParent, first, last, keepLast, newNodes, explicitRPr, suffix);
+    }
+
+    /// Returns the first unit overlapping the span `[from, to)`, or `null` when none does.
+    private static @Nullable Unit firstOverlap(List<Unit> units, int from, int to) {
+        for (var unit : units) {
+            if (unit.end() > from && unit.start() < to) return unit;
+        }
+        return null;
+    }
+
+    /// Returns the last unit overlapping the span `[from, to)`, or `null` when none does.
+    private static @Nullable Unit lastOverlap(List<Unit> units, int from, int to) {
+        @Nullable Unit last = null;
+        for (var unit : units) {
+            if (unit.end() > from && unit.start() < to) last = unit;
+        }
+        return last;
+    }
+
+    /// Trims the first/last overlapping units around the span boundaries and returns the text
+    /// carved out after the span (empty when the span ends at its last unit's end).
+    private static String trim(
+            org.w3c.dom.Document dom,
+            Unit first,
+            Unit last,
+            int from,
+            int to,
+            boolean keepFirst,
+            boolean keepLast
+    ) {
         var suffix = "";
         if (keepFirst) {
             requireSplittable(first);
@@ -108,19 +147,42 @@ public final class XmlSplicer {
             suffix = first.text()
                           .substring(to - first.start());
         }
+        return suffix;
+    }
 
-        // Every overlapping unit that is not kept (trimmed first/last) is removed.
+    /// Removes every overlapping unit that is not kept (trimmed first/last).
+    private static void removeCovered(
+            List<Unit> units,
+            int from,
+            int to,
+            Unit first,
+            boolean keepFirst,
+            Unit last,
+            boolean keepLast
+    ) {
         for (var unit : units) {
-            if (!(unit.end() > from && unit.start() < to)) continue;
-            if (unit == first && keepFirst) continue;
-            if (unit == last && keepLast) continue;
-            unit.node()
-                .getParentNode()
-                .removeChild(unit.node());
+            var overlapping = unit.end() > from && unit.start() < to;
+            var kept = (unit == first && keepFirst) || (unit == last && keepLast);
+            if (overlapping && !kept) {
+                unit.node()
+                    .getParentNode()
+                    .removeChild(unit.node());
+            }
         }
+    }
 
-        // Insert the replacement nodes (and a fresh suffix run when one was carved out of the
-        // first unit) right before the first node that stays after the span.
+    /// Inserts the replacement nodes (and a fresh suffix run when one was carved out of the
+    /// first unit) right before the first node that stays after the span.
+    private static void insert(
+            org.w3c.dom.Document dom,
+            org.w3c.dom.Node insertionParent,
+            Unit first,
+            Unit last,
+            boolean keepLast,
+            List<org.w3c.dom.Node> newNodes,
+            org.w3c.dom.@Nullable Element explicitRPr,
+            String suffix
+    ) {
         var before = keepLast ? last.node() : last.node()
                                                   .getNextSibling();
         var effective = explicitRPr != null

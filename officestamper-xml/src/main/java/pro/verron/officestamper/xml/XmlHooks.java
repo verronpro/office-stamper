@@ -45,8 +45,12 @@ final class XmlHooks implements Hooks {
         return result.iterator();
     }
 
-    /// Resolves a `w:commentRangeStart` into a fully-anchored comment, or `null` when the range
-    /// end, the reference or the comment object cannot resolve.
+    /// Resolves a `w:commentRangeStart` into a fully-anchored comment.
+    ///
+    /// @param part the part owning the comment range
+    /// @param start the `w:commentRangeStart` element to resolve
+    /// @return the anchored comment, or `null` when the range end, the reference or the comment
+    ///         object cannot resolve
     static @Nullable XmlAnchoredComment resolve(XmlPart part, org.w3c.dom.Element start) {
         var id = Ooxml.attrOrNull(start, "id");
         if (id == null) return null;
@@ -58,7 +62,11 @@ final class XmlHooks implements Hooks {
         return new XmlAnchoredComment(part, commentElement, start, end, reference);
     }
 
-    /// Returns the `w:comment` element with the given id from the comments part, or `null`.
+    /// Returns the `w:comment` element with the given id from the comments part.
+    ///
+    /// @param part the part whose document may carry a comments part
+    /// @param id the id of the comment to find
+    /// @return the matching `w:comment` element, or `null` when absent
     private static org.w3c.dom.@Nullable Element commentById(XmlPart part, String id) {
         if (!(part.document() instanceof XmlDocument xmlDocument)) return null;
         var commentsDom = xmlDocument.commentsDom();
@@ -70,7 +78,13 @@ final class XmlHooks implements Hooks {
     }
 
     /// Returns the first element with the given local name and `w:id`, in document order
-    /// strictly after the given node within the root's subtree, or `null`.
+    /// strictly after the given node within the root's subtree.
+    ///
+    /// @param root the root of the subtree to scan
+    /// @param after the node the search starts strictly after
+    /// @param local the WordprocessingML local name to match
+    /// @param id the expected `w:id` attribute value
+    /// @return the first matching element after the node, or `null` when none matches
     private static org.w3c.dom.@Nullable Element findAfter(
             org.w3c.dom.Node root,
             org.w3c.dom.Node after,
@@ -90,6 +104,10 @@ final class XmlHooks implements Hooks {
         return result.get();
     }
 
+    /// Invokes the consumer on the given node and every descendant, in document order.
+    ///
+    /// @param node the root of the subtree to walk
+    /// @param consumer the consumer invoked on each node
     private static void walk(org.w3c.dom.Node node, java.util.function.Consumer<org.w3c.dom.Node> consumer) {
         consumer.accept(node);
         for (var child = node.getFirstChild(); child != null; child = child.getNextSibling()) {
@@ -97,6 +115,11 @@ final class XmlHooks implements Hooks {
         }
     }
 
+    /// Scans the subtree rooted at the given node for `officestamper` hook smart tags.
+    ///
+    /// @param root the root of the subtree to scan
+    /// @param part the part owning the scanned subtree
+    /// @return an iterator over the found hook tags, in document order
     private static Iterator<Tag> scan(org.w3c.dom.Node root, XmlPart part) {
         var out = new ArrayList<Tag>();
         for (var tag : Ooxml.descendants(root, "smartTag")) {

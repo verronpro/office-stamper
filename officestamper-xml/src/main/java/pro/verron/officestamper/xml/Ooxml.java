@@ -151,7 +151,7 @@ public interface Ooxml {
     }
 
     /// Returns the first `w:rPr` child of the given run, or `null`.
-    static org.w3c.dom.Element findRPr(org.w3c.dom.Element run) {
+    static org.w3c.dom.@Nullable Element findRPr(org.w3c.dom.Element run) {
         for (var child = run.getFirstChild(); child != null; child = child.getNextSibling()) {
             if (isW(child, "rPr")) return (org.w3c.dom.Element) child;
         }

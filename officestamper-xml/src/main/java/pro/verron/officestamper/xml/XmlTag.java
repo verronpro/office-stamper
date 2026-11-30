@@ -16,10 +16,6 @@ final class XmlTag extends XmlElement implements Tag {
         super(node, part);
     }
 
-    private org.w3c.dom.Element tag() {
-        return (org.w3c.dom.Element) node();
-    }
-
     @Override
     public Paragraph paragraph() {
         return XmlParagraph.enclosing(owner(), node());
@@ -52,7 +48,7 @@ final class XmlTag extends XmlElement implements Tag {
     @Override
     public @Nullable String attribute(String name) {
         for (var pr : Ooxml.elementChildren(node())) {
-            if (!Ooxml.isW(pr, "smartTagPr")) continue;
+            if (!Ooxml.isW(pr, Ooxml.SMART_TAG_PR)) continue;
             for (var attr : Ooxml.elementChildren(pr)) {
                 if (Ooxml.isW(attr, "attr")
                     && Objects.equals(name, Ooxml.attrOrNull(attr, "name"))) {
@@ -67,7 +63,7 @@ final class XmlTag extends XmlElement implements Tag {
     public void setAttribute(String name, String value) {
         var dom = node().getOwnerDocument();
         for (var pr : Ooxml.elementChildren(node())) {
-            if (!Ooxml.isW(pr, "smartTagPr")) continue;
+            if (!Ooxml.isW(pr, Ooxml.SMART_TAG_PR)) continue;
             for (var attr : Ooxml.elementChildren(pr)) {
                 if (Ooxml.isW(attr, "attr")
                     && Objects.equals(name, Ooxml.attrOrNull(attr, "name"))) {
@@ -97,7 +93,7 @@ final class XmlTag extends XmlElement implements Tag {
         // content list.
         var children = Ooxml.elementChildren(node())
                             .stream()
-                            .filter(child -> !Ooxml.isW(child, "smartTagPr"))
+                            .filter(child -> !Ooxml.isW(child, Ooxml.SMART_TAG_PR))
                             .toList();
         for (var child : children) node().removeChild(child);
         for (var element : insert.elements()) {
@@ -125,7 +121,7 @@ final class XmlTag extends XmlElement implements Tag {
         // The smartTagPr is tag machinery, not content: it is dropped with the tag.
         var children = Ooxml.elementChildren(node())
                             .stream()
-                            .filter(child -> !Ooxml.isW(child, "smartTagPr"))
+                            .filter(child -> !Ooxml.isW(child, Ooxml.SMART_TAG_PR))
                             .toList();
         for (var child : children) parent.insertBefore(child, node());
         parent.removeChild(node());

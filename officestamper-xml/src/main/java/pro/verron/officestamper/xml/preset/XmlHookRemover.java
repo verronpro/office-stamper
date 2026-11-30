@@ -29,15 +29,17 @@ public final class XmlHookRemover
         var seen = Collections.newSetFromMap(new IdentityHashMap<>());
         for (var tag : Ooxml.descendants(doc.documentDom()
                                             .getDocumentElement(), "smartTag")) {
-            if (!element.equals(Ooxml.attrOrNull(tag, "element")) || !seen.add(tag)) continue;
             var parent = tag.getParentNode();
             // The tag may have been unwrapped by a previous pass when the same part was visited
-            // more than once (e.g. a header shared by several sections).
-            if (parent == null) continue;
+            // more than once (e.g. a header shared by several sections) — hence the null parent.
+            var matched = element.equals(Ooxml.attrOrNull(tag, "element"))
+                          && seen.add(tag)
+                          && parent != null;
+            if (!matched) continue;
             // The smartTagPr is tag machinery, not content: it is dropped with the tag.
             var children = Ooxml.elementChildren(tag)
                                 .stream()
-                                .filter(child -> !Ooxml.isW(child, "smartTagPr"))
+                                .filter(child -> !Ooxml.isW(child, Ooxml.SMART_TAG_PR))
                                 .toList();
             for (var child : children) {
                 parent.insertBefore(child, tag);

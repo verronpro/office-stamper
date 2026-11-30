@@ -32,6 +32,12 @@ import java.util.zip.ZipOutputStream;
 public final class XmlDocument
         implements OfficeDocument {
 
+    /// The archive path of the main document part.
+    private static final String DOCUMENT_PART = "word/document.xml";
+
+    /// The archive path of the comments part.
+    private static final String COMMENTS_PART = "word/comments.xml";
+
     private final Map<String, byte[]> otherEntries;
     private final Document documentDom;
     private final org.w3c.dom.@Nullable Document commentsDom;
@@ -58,10 +64,10 @@ public final class XmlDocument
         try (var zip = new ZipInputStream(in)) {
             for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
                 var bytes = zip.readAllBytes();
-                if ("word/document.xml".equals(entry.getName())) {
+                if (DOCUMENT_PART.equals(entry.getName())) {
                     documentDom = parse(bytes);
                 }
-                else if ("word/comments.xml".equals(entry.getName())) {
+                else if (COMMENTS_PART.equals(entry.getName())) {
                     commentsDom = parse(bytes);
                 }
                 else {
@@ -104,7 +110,7 @@ public final class XmlDocument
 
     @Override
     public OfficePart mainPart() {
-        return new XmlPart(this, "word/document.xml", documentDom.getDocumentElement());
+        return new XmlPart(this, DOCUMENT_PART, documentDom.getDocumentElement());
     }
 
     @Override
@@ -116,8 +122,8 @@ public final class XmlDocument
     public void save(OutputStream out) throws IOException {
         try (var zip = new ZipOutputStream(out)) {
             var parts = new LinkedHashMap<String, Document>();
-            parts.put("word/document.xml", documentDom);
-            if (commentsDom != null) parts.put("word/comments.xml", commentsDom);
+            parts.put(DOCUMENT_PART, documentDom);
+            if (commentsDom != null) parts.put(COMMENTS_PART, commentsDom);
             for (var entry : otherEntries.entrySet()) {
                 zip.putNextEntry(new ZipEntry(entry.getKey()));
                 zip.write(entry.getValue());

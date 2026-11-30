@@ -78,16 +78,16 @@ final class XmlHooks implements Hooks {
             String id
     ) {
         var passed = new boolean[] {false};
-        var result = new org.w3c.dom.Element[] {null};
+        var result = new java.util.concurrent.atomic.AtomicReference<org.w3c.dom.Element>();
         walk(root, node -> {
             if (node == after) passed[0] = true;
-            else if (passed[0] && result[0] == null
+            else if (passed[0] && result.get() == null
                      && Ooxml.isW(node, local)
                      && id.equals(Ooxml.attrOrNull(node, "id"))) {
-                result[0] = (org.w3c.dom.Element) node;
+                result.set((org.w3c.dom.Element) node);
             }
         });
-        return result[0];
+        return result.get();
     }
 
     private static void walk(org.w3c.dom.Node node, java.util.function.Consumer<org.w3c.dom.Node> consumer) {

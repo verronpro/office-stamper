@@ -4,7 +4,6 @@ import org.w3c.dom.Node;
 import pro.verron.officestamper.api.Content;
 import pro.verron.officestamper.api.Element;
 import pro.verron.officestamper.api.RunProperties;
-import pro.verron.officestamper.api.OfficeStamperException;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -4,8 +4,8 @@ import pro.verron.officestamper.api.OfficeDocument;
 import pro.verron.officestamper.api.OfficePart;
 import pro.verron.officestamper.api.OfficeStamperException;
 
+import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Document;
-import org.w3c.dom.Element;
 
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.transform.OutputKeys;
@@ -18,7 +18,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.UncheckedIOException;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -35,12 +34,12 @@ public final class XmlDocument
 
     private final Map<String, byte[]> otherEntries;
     private final Document documentDom;
-    private final Document commentsDom;
+    private final org.w3c.dom.@Nullable Document commentsDom;
 
     private XmlDocument(
             Map<String, byte[]> otherEntries,
             Document documentDom,
-            Document commentsDom
+            org.w3c.dom.@Nullable Document commentsDom
     ) {
         this.otherEntries = otherEntries;
         this.documentDom = documentDom;
@@ -55,7 +54,7 @@ public final class XmlDocument
     public static XmlDocument load(InputStream in) {
         var otherEntries = new LinkedHashMap<String, byte[]>();
         Document documentDom = null;
-        Document commentsDom = null;
+        org.w3c.dom.Document commentsDom = null;
         try (var zip = new ZipInputStream(in)) {
             for (ZipEntry entry; (entry = zip.getNextEntry()) != null; ) {
                 var bytes = zip.readAllBytes();
@@ -116,19 +115,16 @@ public final class XmlDocument
     @Override
     public void save(OutputStream out) throws IOException {
         try (var zip = new ZipOutputStream(out)) {
-            var written = new HashSet<String>();
             var parts = new LinkedHashMap<String, Document>();
             parts.put("word/document.xml", documentDom);
             if (commentsDom != null) parts.put("word/comments.xml", commentsDom);
             for (var entry : otherEntries.entrySet()) {
                 zip.putNextEntry(new ZipEntry(entry.getKey()));
                 zip.write(entry.getValue());
-                written.add(entry.getKey());
             }
             for (var entry : parts.entrySet()) {
                 zip.putNextEntry(new ZipEntry(entry.getKey()));
                 zip.write(serialize(entry.getValue()));
-                written.add(entry.getKey());
             }
         }
     }
@@ -148,7 +144,7 @@ public final class XmlDocument
 
     /// Returns the w3c.dom document of the comments part, or `null` when the archive carries
     /// no comments part.
-    public Document commentsDom() {
+    public org.w3c.dom.@Nullable Document commentsDom() {
         return commentsDom;
     }
 }

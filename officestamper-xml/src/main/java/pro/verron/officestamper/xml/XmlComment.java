@@ -18,7 +18,9 @@ final class XmlComment implements Comment {
 
     @Override
     public String author() {
-        return Ooxml.attrOrNull(comment, "author");
+        // The w:author attribute is technically optional in OOXML; the api contract is non-null.
+        var author = Ooxml.attrOrNull(comment, "author");
+        return author == null ? "" : author;
     }
 
     @Override

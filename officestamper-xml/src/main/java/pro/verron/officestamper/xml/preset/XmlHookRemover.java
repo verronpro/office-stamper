@@ -7,7 +7,6 @@ import pro.verron.officestamper.xml.XmlDocument;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
-import java.util.Set;
 
 /// The makeshift raw-XML counterpart of the docx provider's hook remover: unwraps every
 /// `officestamper` hook smart tag, replacing it with its own content in its parent, so the

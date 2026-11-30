@@ -77,7 +77,9 @@ final class XmlAnchoredComment implements AnchoredComment {
 
     @Override
     public String author() {
-        return Ooxml.attrOrNull(commentElement, "author");
+        // The w:author attribute is technically optional in OOXML; the api contract is non-null.
+        var author = Ooxml.attrOrNull(commentElement, "author");
+        return author == null ? "" : author;
     }
 
     @Override
@@ -157,7 +159,7 @@ final class XmlAnchoredComment implements AnchoredComment {
         if (type.isInstance(commentElement)) return type.cast(commentElement);
         if (type.isInstance(start)) return type.cast(start);
         if (type.isInstance(end)) return type.cast(end);
-        if (reference != null && type.isInstance(reference)) return type.cast(reference);
+        if (type.isInstance(reference)) return type.cast(reference);
         throw new IllegalArgumentException("Cannot unwrap AnchoredComment as " + type.getName());
     }
 

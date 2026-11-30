@@ -3,6 +3,7 @@ package pro.verron.officestamper.xml;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import pro.verron.officestamper.api.OfficeStamperException;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,15 +24,18 @@ public interface Ooxml {
                && W.equals(node.getNamespaceURI());
     }
 
-    /// Returns the value of the named WordprocessingML attribute, or `null` when absent.
+    /// Returns the value of the named WordprocessingML attribute.
+    ///
+    /// @throws OfficeStamperException when the attribute is absent
     static String attr(Node node, String local) {
-        return node.getAttributes()
-                   .getNamedItemNS(W, local)
-                   .getNodeValue();
+        var value = attrOrNull(node, local);
+        if (value == null) throw new OfficeStamperException(
+                "Missing required attribute 'w:%s'".formatted(local));
+        return value;
     }
 
     /// Returns the value of the named WordprocessingML attribute, or `null` when absent.
-    static String attrOrNull(Node node, String local) {
+    static @Nullable String attrOrNull(Node node, String local) {
         var item = node.getAttributes()
                        .getNamedItemNS(W, local);
         return item == null ? null : item.getNodeValue();
@@ -73,7 +77,7 @@ public interface Ooxml {
     /// text has leading or trailing whitespace.
     static org.w3c.dom.Element newText(Document dom, String text) {
         var t = dom.createElementNS(W, "w:t");
-        if (text != null && !text.equals(text.strip())) t.setAttributeNS(XML, "xml:space", "preserve");
+        if (!text.equals(text.strip())) t.setAttributeNS(XML, "xml:space", "preserve");
         t.setTextContent(text);
         return t;
     }

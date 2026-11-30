@@ -9,7 +9,6 @@ import pro.verron.officestamper.api.Tag;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
-import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 /// Raw-XML implementation of [Hooks]: scans a part or element subtree for `officestamper` hook

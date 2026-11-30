@@ -78,7 +78,7 @@ final class XmlHooks implements Hooks {
             String id
     ) {
         var passed = new boolean[] {false};
-        var result = new java.util.concurrent.atomic.AtomicReference<org.w3c.dom.Element>();
+        var result = new java.util.concurrent.atomic.AtomicReference<org.w3c.dom.@Nullable Element>();
         walk(root, node -> {
             if (node == after) passed[0] = true;
             else if (passed[0] && result.get() == null

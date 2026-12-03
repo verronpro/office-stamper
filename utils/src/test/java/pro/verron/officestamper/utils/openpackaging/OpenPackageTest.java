@@ -1,0 +1,58 @@
+package pro.verron.officestamper.utils.openpackaging;
+
+import org.docx4j.openpackaging.packages.OpcPackage;
+import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+
+class OpenPackageTest {
+
+    private static int poolSize() throws ReflectiveOperationException {
+        Field field = OpenPackage.class.getDeclaredField("pool");
+        field.setAccessible(true);
+        @SuppressWarnings("unchecked")
+        Map<OpcPackage, Map<?, ?>> pool = (Map<OpcPackage, Map<?, ?>>) field.get(null);
+        return pool.size();
+    }
+
+    private static void awaitCollection(WeakReference<?> reference)
+            throws InterruptedException {
+        for (var i = 0; i < 20 && reference.get() != null; i++) {
+            System.gc();
+            Thread.sleep(20);
+        }
+        assertNull(reference.get(), "the document was not collectable");
+    }
+
+    @Test
+    @DisplayName("getOrCreate caches the OpenPackage per document and part")
+    void cachesPerDocumentAndPart() throws Exception {
+        var document = WordprocessingMLPackage.createPackage();
+        var part = document.getMainDocumentPart();
+        var openPackage = OpenPackage.getOrCreate(document, part);
+        assertSame(openPackage, OpenPackage.getOrCreate(document, part));
+    }
+
+    @Test
+    @DisplayName("A document no longer referenced by the caller leaves the pool (#808)")
+    void droppedDocumentsLeaveThePool() throws Exception {
+        var baseline = poolSize();
+        var document = WordprocessingMLPackage.createPackage();
+        OpenPackage.getOrCreate(document, document.getMainDocumentPart());
+        var reference = new WeakReference<>(document);
+        assertEquals(baseline + 1, poolSize(), "the stamped document should be pooled");
+        // The local slot must be cleared explicitly: the JVM may keep locals
+        // strongly reachable past their scope, which would defeat the test.
+        document = null;
+        awaitCollection(reference);
+        assertEquals(baseline, poolSize(), "the pool must not retain dropped documents");
+    }
+}

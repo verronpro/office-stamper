@@ -11,10 +11,14 @@ import pro.verron.officestamper.utils.image.ImgPart;
 import pro.verron.officestamper.utils.svg.SvgUtils;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
+import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
+import java.lang.ref.WeakReference;
+import org.jspecify.annotations.Nullable;
 
 import static org.docx4j.openpackaging.parts.WordprocessingML.BinaryPartAbstractImage.createImageName;
 import static pro.verron.officestamper.utils.UtilsException.supply;
@@ -29,13 +33,24 @@ import static pro.verron.officestamper.utils.openpackaging.OpenpackagingUtils.cr
 /// with the
 /// package, such as searching for image parts.
 ///
+/// All the document references carried by an [OpenPackage] are held weakly
+/// (including the entries of the per-document instance pool): nothing here can
+/// keep a stamped document alive once the caller has dropped it, which keeps
+/// repeated stamping from accumulating documents in memory
+/// (see github.com/verronpro/office-stamper#808). The document is guaranteed
+/// alive while a resolution is in progress, because the caller passes it in.
+///
 /// @param <T> the type of the [OpcPackage] being managed
 public final class OpenPackage<T extends OpcPackage> {
+    /// The per-document instance pool. Keys are held WEAKLY: a pooled
+    /// [OpcPackage] no longer referenced by the caller becomes collectable, so
+    /// the pool cannot leak stamped documents (see
+    /// github.com/verronpro/office-stamper#808).
     private static final Map<OpcPackage, Map<Part, OpenPackage>> pool =
-            new ConcurrentHashMap<>();
-    private final Map<Integer, Part> imgParts = new ConcurrentHashMap<>();
-    private final T document;
-    private final Part part;
+            Collections.synchronizedMap(new WeakHashMap<>());
+    private final Map<Integer, WeakReference<Part>> imgParts = new ConcurrentHashMap<>();
+    private final WeakReference<T> documentRef;
+    private final WeakReference<Part> partRef;
 
     /// Constructs a new instance of OpenPackage with the specified document and
     /// part.
@@ -44,8 +59,8 @@ public final class OpenPackage<T extends OpcPackage> {
     /// @param part     the [Part] object representing a specific part of the
     ///  document
     public OpenPackage(T document, Part part) {
-        this.document = document;
-        this.part = part;
+        this.documentRef = new WeakReference<>(document);
+        this.partRef = new WeakReference<>(part);
         part.getPackage()
             .getParts()
             .getParts()
@@ -53,24 +68,51 @@ public final class OpenPackage<T extends OpcPackage> {
             .forEach(this::hash);
     }
 
+    /// Returns the document of this package, which is alive for the whole
+    /// duration of a resolution.
+    private T liveDocument() {
+        var document = documentRef.get();
+        if (document == null) throw new UtilsException(
+                "The pooled OpenPackage outlived its document");
+        return document;
+    }
+
+    /// Returns the part of this package, which is alive for the whole
+    /// duration of a resolution.
+    private Part part() {
+        var part = partRef.get();
+        if (part == null) throw new UtilsException(
+                "The pooled OpenPackage outlived its document part");
+        return part;
+    }
+
     private void hash(Part part) {
         switch (part) {
             case DefaultXmlPart xmlPart -> {
                 var extractedXml = OpenpackagingUtils.extractXml(xmlPart);
                 var hashCode = extractedXml.hashCode();
-                imgParts.put(hashCode, xmlPart);
+                imgParts.put(hashCode, new WeakReference<>(xmlPart));
             }
             case BinaryPartAbstractImage imagePart -> {
                 var extractedBytes = imagePart.getBytes();
                 var hashCode = Arrays.hashCode(extractedBytes);
-                imgParts.put(hashCode, imagePart);
+                imgParts.put(hashCode, new WeakReference<>(imagePart));
             }
             default -> { /* DO NOTHING */ }
         }
     }
 
+    /// Returns the part registered under the given hash, or `null` when absent
+    /// or collected.
+    private @Nullable Part hashedPart(int hashCode) {
+        var reference = imgParts.get(hashCode);
+        return reference == null ? null : reference.get();
+    }
+
     /// Returns an existing [OpenPackage] for the given document and part, or
-    /// creates a new one if none exists.
+    /// creates a new one if none exists. Pooled entries are keyed weakly: once the
+    /// caller drops every reference to the document, its pool entry becomes
+    /// collectable, so stamping many documents no longer accumulates them in memory.
     ///
     /// @param document the [OpcPackage] document
     /// @param part     the [Part] within the document
@@ -81,8 +123,12 @@ public final class OpenPackage<T extends OpcPackage> {
             T document,
             Part part
     ) {
+        // The inner map's keys must be weak as well: a Part strongly refers to
+        // its package, and a strong key would keep the pooled document alive.
         //noinspection unchecked because the pool system ensure types respect
-        return pool.computeIfAbsent(document, d -> new ConcurrentHashMap<>())
+        return pool.computeIfAbsent(
+                       document,
+                       d -> Collections.synchronizedMap(new WeakHashMap<>()))
                    .computeIfAbsent(part, p -> new OpenPackage<>(document, p));
     }
 
@@ -123,9 +169,9 @@ public final class OpenPackage<T extends OpcPackage> {
         if (isSvg) {
             var svgXml = OpenpackagingUtils.extractSvgXml(bytes, ctm);
             var svgXmlHashcode = svgXml.hashCode();
-            if (imgParts.containsKey(svgXmlHashcode)) {
-                var targetPart = imgParts.get(svgXmlHashcode);
-                var relationship = setupRelationship(part,
+            var targetPart = hashedPart(svgXmlHashcode);
+            if (targetPart != null) {
+                var relationship = setupRelationship(part(),
                         targetPart,
                         relationshipId);
                 return Optional.of(new ImgPart(format, relationship));
@@ -133,9 +179,9 @@ public final class OpenPackage<T extends OpcPackage> {
         }
         else {
             var bytesHashcode = Arrays.hashCode(bytes);
-            if (imgParts.containsKey(bytesHashcode)) {
-                var targetPart = imgParts.get(bytesHashcode);
-                var relationship = setupRelationship(part,
+            var targetPart = hashedPart(bytesHashcode);
+            if (targetPart != null) {
+                var relationship = setupRelationship(part(),
                         targetPart,
                         relationshipId);
                 return Optional.of(new ImgPart(format, relationship));
@@ -159,7 +205,7 @@ public final class OpenPackage<T extends OpcPackage> {
         ensureHasRelationshipPart();
         var relationshipId = createRelationshipId();
         var partName = createImageName(document(),
-                part,
+                part(),
                 relationshipId,
                 format.name());
         var ctm = document().getContentTypeManager();
@@ -178,28 +224,31 @@ public final class OpenPackage<T extends OpcPackage> {
             hash(imgPart);
         }
 
-        var relationship = setupRelationship(part, imgPart, relationshipId);
+        var relationship = setupRelationship(part(), imgPart, relationshipId);
         return new ImgPart(format, relationship);
     }
 
     private void ensureHasRelationshipPart() {
-        if (part.getRelationshipsPart() == null)
-            RelationshipsPart.createRelationshipsPartForPart(part);
+        if (part().getRelationshipsPart() == null)
+            RelationshipsPart.createRelationshipsPartForPart(part());
     }
 
     private String createRelationshipId() {
-        var relationshipsPart = part.getRelationshipsPart();
+        var relationshipsPart = part().getRelationshipsPart();
         return relationshipsPart.getNextId();
     }
 
-    /// Retrieves the document object associated with this package.
+    /// Retrieves the document object associated with this package, which is
+    /// alive for the whole duration of a resolution.
     ///
     /// @return the document object of type T
-    public T document() {return document;}
+    public T document() {return liveDocument();}
 
     @Override
     public String toString() {
-        return "OpenPackage[document=%s, part=%s]".formatted(document, part);
+        var document = documentRef.get();
+        return "OpenPackage[document=%s, part=%s]".formatted(document,
+                partRef.get());
     }
 
 }

@@ -3,6 +3,24 @@
 :os: https://github.com/verronpro/office-stamper
 :proj: https://github.com/verronpro/office-stamper/releases/tag
 
+== {proj}/v3.9[v3.9]
+
+=== Improvements and Fixes
+
+* **Memory leak in image pooling** (issue #{os}/issues/808[#808]): every stamped document carrying images was pinned forever by the static pool in `OpenPackage` — the pool keyed packages strongly and never dropped entries, so the heap grew with every stamped document.
+The pool and its per-document maps are now fully weak: pooling and image deduplication behave exactly as before, but documents become collectable as soon as the caller drops them. A regression test pins the collection semantics.
+* **Portable Windows packaging restored**: the `windows-portable` and `windows-exe` profiles expect the CLI fat jar produced by the maven-assembly plugin, whose earlier removal made jpackage fail with "The configured main jar does not exist" — no portable EXE had been published since v3.4.
+The assembly plugin is declared again inside both profiles, and the portable-EXE release workflow can now be retried from a tag without re-publishing the release.
+
+=== Dependencies
+
+* **asciidoc**: Updated to v4.0.1, pulling in the comment-anchor stability fix (verronpro/asciidoc#29): `comment::` anchor coordinates no longer shift when `[section-properties]` blocks are emitted, keeping rendered expectations valid with geometry-visible diffs.
+
+=== Documentation and Testing
+
+* **Multi-section documents**: Tests now assert the section properties of stamped multi-section documents and show section geometry in the rendered expected documents.
+* Release notes for v3.6 and v3.7 were backfilled, redistributing misplaced entries to the right versions.
+
 == {proj}/v3.8[v3.8]
 
 === Improvements and Fixes

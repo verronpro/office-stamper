@@ -25,6 +25,11 @@ final class XmlParagraph implements Paragraph {
     }
 
     /// Finds the `w:p` enclosing the given node, walking up the DOM tree.
+    ///
+    /// @param part the part owning the node
+    /// @param node the node whose enclosing paragraph is found
+    /// @return the paragraph enclosing the node
+    /// @throws OfficeStamperException when the node lies in no paragraph
     static XmlParagraph enclosing(XmlPart part, org.w3c.dom.Node node) {
         for (var current = node; current != null; current = current.getParentNode()) {
             if (Ooxml.isW(current, "p")) return new XmlParagraph(part, (org.w3c.dom.Element) current);
@@ -94,6 +99,10 @@ final class XmlParagraph implements Paragraph {
 
     /// Index of the given raw node among the paragraph's top-level element children, or of the
     /// top-level element whose subtree contains it.
+    ///
+    /// @param content the paragraph's top-level element children
+    /// @param raw the node to locate
+    /// @return the index of the element containing the node, or `-1` when none does
     private static int indexContaining(List<org.w3c.dom.Element> content, org.w3c.dom.Node raw) {
         for (var i = 0; i < content.size(); i++) {
             if (content.get(i) == raw) return i;

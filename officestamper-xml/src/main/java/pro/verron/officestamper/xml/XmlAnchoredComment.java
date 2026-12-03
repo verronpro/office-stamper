@@ -39,6 +39,12 @@ final class XmlAnchoredComment implements AnchoredComment {
     }
 
     /// Wraps a comment range resolved in the document (see [XmlHooks#resolve]).
+    ///
+    /// @param part the part owning the comment range
+    /// @param commentElement the `w:comment` object of the range, from the comments part
+    /// @param start the `w:commentRangeStart` marker of the range
+    /// @param end the `w:commentRangeEnd` marker of the range
+    /// @param reference the `w:commentReference` marker of the range, or `null` when absent
     XmlAnchoredComment(
             XmlPart part,
             org.w3c.dom.Element commentElement,
@@ -52,6 +58,10 @@ final class XmlAnchoredComment implements AnchoredComment {
     /// Creates a detached comment skeleton for an inline hook tag: the markers are not attached
     /// to the document content; comment processors operate on the tag's own content through the
     /// anchored comment.
+    ///
+    /// @param part the part owning the hook tag
+    /// @param tag the inline hook tag the skeleton is created for
+    /// @return the detached comment skeleton anchored on the tag
     static XmlAnchoredComment skeleton(XmlPart part, XmlTag tag) {
         var dom = tag.node()
                      .getOwnerDocument();
@@ -130,6 +140,8 @@ final class XmlAnchoredComment implements AnchoredComment {
     /// Fine-grained slice between the range markers: every run in document order strictly
     /// between the start and end markers (markers excluded), so a words-level removal empties
     /// paragraphs instead of deleting them.
+    ///
+    /// @return an iterator over the runs strictly between the range markers
     @Override
     public Iterator<Element> contentIterator() {
         var out = new ArrayList<Element>();
@@ -201,6 +213,10 @@ final class XmlAnchoredComment implements AnchoredComment {
     }
 
     /// Returns the smallest ancestor of `start` whose subtree contains `end`, or `null`.
+    ///
+    /// @param start the node whose ancestors are scanned
+    /// @param end the node the ancestor's subtree must contain
+    /// @return the smallest common ancestor, or `null` when `end` lies outside `start`'s tree
     private static org.w3c.dom.@Nullable Node smallestCommonParent(
             org.w3c.dom.Node start,
             org.w3c.dom.Node end
@@ -212,6 +228,10 @@ final class XmlAnchoredComment implements AnchoredComment {
     }
 
     /// Returns whether the given node's subtree contains the other node.
+    ///
+    /// @param ancestor the candidate ancestor node
+    /// @param node the node to find in the subtree
+    /// @return `true` when `node` is the ancestor itself or one of its descendants
     private static boolean contains(org.w3c.dom.Node ancestor, org.w3c.dom.Node node) {
         if (ancestor == node) return true;
         for (var child = ancestor.getFirstChild(); child != null; child = child.getNextSibling()) {

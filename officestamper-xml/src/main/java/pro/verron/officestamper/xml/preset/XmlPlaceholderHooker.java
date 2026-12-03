@@ -88,6 +88,8 @@ public class XmlPlaceholderHooker
 
     /// Wraps every placeholder of the given paragraph with a smart tag, in a single
     /// left-to-right pass.
+    ///
+    /// @param paragraph the paragraph whose placeholders are wrapped
     private void hook(org.w3c.dom.Element paragraph) {
         var text = XmlElement.textOf(paragraph);
         var cursor = 0;
@@ -111,6 +113,10 @@ public class XmlPlaceholderHooker
     }
 
     /// Returns the opening delimiter starting at the given index, if any.
+    ///
+    /// @param text the text scanned for an opening delimiter
+    /// @param index the index the delimiter must start at
+    /// @return the longest opening delimiter starting at the index, or empty when none matches
     private Optional<String> openingAt(String text, int index) {
         return elementByOpening.keySet()
                                .stream()
@@ -124,6 +130,11 @@ public class XmlPlaceholderHooker
     /// closing brace and the expression excludes both delimiters. When it is never balanced, the
     /// placeholder is malformed: it spans the rest of the text and the expression keeps the
     /// delimiters, so that the engine reports it as unparseable.
+    ///
+    /// @param text the text holding the placeholder
+    /// @param start the index the placeholder's opening delimiter starts at
+    /// @param opening the opening delimiter of the placeholder
+    /// @return the located placeholder, spanning the text up to the balanced closing brace
     private static Placeholder scan(String text, int start, String opening) {
         var depth = 1;
         for (var index = start + opening.length(); index < text.length(); index++) {

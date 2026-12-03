@@ -144,12 +144,16 @@ public final class XmlDocument
 
     /// Returns the w3c.dom document of the main part (package-visible: the provider's own
     /// pre-/post-processors manipulate the raw DOM directly).
+    ///
+    /// @return the parsed main document part
     public Document documentDom() {
         return documentDom;
     }
 
     /// Returns the w3c.dom document of the comments part, or `null` when the archive carries
     /// no comments part.
+    ///
+    /// @return the parsed comments part, or `null` when the archive carries none
     public org.w3c.dom.@Nullable Document commentsDom() {
         return commentsDom;
     }

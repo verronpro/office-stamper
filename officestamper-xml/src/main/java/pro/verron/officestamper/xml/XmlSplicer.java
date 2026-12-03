@@ -21,6 +21,12 @@ public final class XmlSplicer {
 
     /// A unit of canonical text backed by a single node (a run contributing its `w:t`/`w:tab`/
     /// `w:br` content, or a bare `w:tab`/`w:br`).
+    ///
+    /// @param node the DOM node backing the unit
+    /// @param start the unit's inclusive start offset in the canonical text
+    /// @param end the unit's exclusive end offset in the canonical text
+    /// @param text the canonical text the unit contributes
+    /// @param splittable whether the unit's boundaries can be split around a text offset
     private record Unit(org.w3c.dom.Node node, int start, int end, String text, boolean splittable) {}
 
     /// Replaces the span `[from, to)` of the paragraph's canonical text with the insert's
@@ -98,10 +104,18 @@ public final class XmlSplicer {
         var keepLast = last != first && to < last.end();
         var suffix = trim(dom, first, last, from, to, keepFirst, keepLast);
         removeCovered(units, from, to, first, keepFirst, last, keepLast);
-        insert(dom, insertionParent, first, last, keepLast, newNodes, explicitRPr, suffix);
+        var effective = explicitRPr != null
+                ? explicitRPr
+                : Ooxml.findRPr((org.w3c.dom.Element) first.node());
+        insert(dom, insertionParent, last, keepLast, newNodes, effective, suffix);
     }
 
     /// Returns the first unit overlapping the span `[from, to)`, or `null` when none does.
+    ///
+    /// @param units the paragraph's units, in document order
+    /// @param from the inclusive start offset of the span
+    /// @param to the exclusive end offset of the span
+    /// @return the first overlapping unit, or `null` when none overlaps
     private static @Nullable Unit firstOverlap(List<Unit> units, int from, int to) {
         for (var unit : units) {
             if (unit.end() > from && unit.start() < to) return unit;
@@ -110,8 +124,13 @@ public final class XmlSplicer {
     }
 
     /// Returns the last unit overlapping the span `[from, to)`, or `null` when none does.
+    ///
+    /// @param units the paragraph's units, in document order
+    /// @param from the inclusive start offset of the span
+    /// @param to the exclusive end offset of the span
+    /// @return the last overlapping unit, or `null` when none overlaps
     private static @Nullable Unit lastOverlap(List<Unit> units, int from, int to) {
-        @Nullable Unit last = null;
+        Unit last = null;
         for (var unit : units) {
             if (unit.end() > from && unit.start() < to) last = unit;
         }
@@ -120,6 +139,15 @@ public final class XmlSplicer {
 
     /// Trims the first/last overlapping units around the span boundaries and returns the text
     /// carved out after the span (empty when the span ends at its last unit's end).
+    ///
+    /// @param dom the document owning the units
+    /// @param first the first overlapping unit, trimmed to its prefix when kept
+    /// @param last the last overlapping unit, trimmed to its suffix when kept
+    /// @param from the inclusive start offset of the span
+    /// @param to the exclusive end offset of the span
+    /// @param keepFirst whether the first unit is kept with its prefix text
+    /// @param keepLast whether the last unit is kept with its suffix text
+    /// @return the text carved out after the span, or an empty string when none
     private static String trim(
             org.w3c.dom.Document dom,
             Unit first,
@@ -151,6 +179,14 @@ public final class XmlSplicer {
     }
 
     /// Removes every overlapping unit that is not kept (trimmed first/last).
+    ///
+    /// @param units the paragraph's units, in document order
+    /// @param from the inclusive start offset of the span
+    /// @param to the exclusive end offset of the span
+    /// @param first the first overlapping unit
+    /// @param keepFirst whether the first unit is kept
+    /// @param last the last overlapping unit
+    /// @param keepLast whether the last unit is kept
     private static void removeCovered(
             List<Unit> units,
             int from,
@@ -172,22 +208,27 @@ public final class XmlSplicer {
     }
 
     /// Inserts the replacement nodes (and a fresh suffix run when one was carved out of the
-    /// first unit) right before the first node that stays after the span.
+    /// first unit) right before the first node that stays after the span. Runs carrying no
+    /// `w:rPr` receive a clone of the effective run properties.
+    ///
+    /// @param dom the document owning the inserted nodes
+    /// @param insertionParent the parent node the replacements are inserted into
+    /// @param last the last overlapping unit, whose node anchors the insertion point
+    /// @param keepLast whether the last unit is kept (it anchors the insertion point itself)
+    /// @param newNodes the replacement nodes to insert
+    /// @param effective the run properties cloned onto the inserted runs, or `null` when none
+    /// @param suffix the fresh suffix run's text, or an empty string when none
     private static void insert(
             org.w3c.dom.Document dom,
             org.w3c.dom.Node insertionParent,
-            Unit first,
             Unit last,
             boolean keepLast,
             List<org.w3c.dom.Node> newNodes,
-            org.w3c.dom.@Nullable Element explicitRPr,
+            org.w3c.dom.@Nullable Element effective,
             String suffix
     ) {
         var before = keepLast ? last.node() : last.node()
                                                   .getNextSibling();
-        var effective = explicitRPr != null
-                ? explicitRPr
-                : Ooxml.findRPr((org.w3c.dom.Element) first.node());
         for (var raw : newNodes) {
             var node = Ooxml.adopt(dom, raw);
             applyRunProperties(dom, node, effective);

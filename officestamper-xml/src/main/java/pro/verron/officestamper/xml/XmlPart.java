@@ -24,6 +24,9 @@ public final class XmlPart implements OfficePart {
     }
 
     /// Returns all `w:p` elements of the given document, in document order.
+    ///
+    /// @param dom the document whose paragraphs are returned
+    /// @return the paragraphs of the document, in document order
     public static List<org.w3c.dom.Element> paragraphs(org.w3c.dom.Document dom) {
         return Ooxml.descendants(dom.getDocumentElement(), "p");
     }
@@ -34,6 +37,8 @@ public final class XmlPart implements OfficePart {
     }
 
     /// Returns the DOM element whose children form this part's content (`w:body`).
+    ///
+    /// @return the content root element of the part
     org.w3c.dom.Element contentRoot() {
         return contentRoot;
     }

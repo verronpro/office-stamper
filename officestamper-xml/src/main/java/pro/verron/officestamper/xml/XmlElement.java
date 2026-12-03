@@ -47,6 +47,9 @@ public class XmlElement implements Element {
     }
 
     /// Returns the canonical textual rendering of a DOM node (WordprocessingML-aware).
+    ///
+    /// @param node the node whose canonical text is rendered
+    /// @return the canonical text of the node
     public static String textOf(Node node) {
         var sb = new StringBuilder();
         collectText(node, sb);

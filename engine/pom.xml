@@ -102,6 +102,51 @@
                 </plugins>
             </reporting>
         </profile>
+        <profile>
+            <!-- API-diff of the 4.0 engine against the last 3.x release.
+                 Run: mvn -pl engine -am -Papidiff package
+                 Report: engine/target/site/japicmp.html -->
+            <id>apidiff</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.github.siom79.japicmp</groupId>
+                        <artifactId>japicmp-maven-plugin</artifactId>
+                        <version>0.23.1</version>
+                        <configuration>
+                            <oldVersions>
+                                <dependency>
+                                    <groupId>pro.verron.office-stamper</groupId>
+                                    <artifactId>engine</artifactId>
+                                    <version>3.9</version>
+                                </dependency>
+                            </oldVersions>
+                            <parameter>
+                                <onlyModified>true</onlyModified>
+                                <!-- the 3.9 engine references docx4j types that 4.0 no longer ships -->
+                                <ignoreMissingClasses>true</ignoreMissingClasses>
+                                <includes>
+                                    <include>pro.verron.officestamper.api</include>
+                                    <include>pro.verron.officestamper.preset</include>
+                                    <include>pro.verron.officestamper.utils</include>
+                                </includes>
+                                <breakBuildOnBinaryIncompatibleModifications>false</breakBuildOnBinaryIncompatibleModifications>
+                                <breakBuildOnSourceIncompatibleModifications>false</breakBuildOnSourceIncompatibleModifications>
+                            </parameter>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>engine-api-diff</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>cmp</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
     </profiles>
 
 </project>

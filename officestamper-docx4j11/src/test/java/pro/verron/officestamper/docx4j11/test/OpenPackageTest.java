@@ -1,9 +1,10 @@
-package pro.verron.officestamper.utils.openpackaging;
+package pro.verron.officestamper.docx4j11.test;
 
 import org.docx4j.openpackaging.packages.OpcPackage;
 import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import pro.verron.officestamper.docx.openpackaging.OpenPackage;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;

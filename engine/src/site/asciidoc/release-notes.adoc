@@ -3,6 +3,27 @@
 :os: https://github.com/verronpro/office-stamper
 :proj: https://github.com/verronpro/office-stamper/releases/tag
 
+== {proj}/v4.0[v4.0]
+
+=== Breaking changes
+
+* **Two-module split**: the engine no longer depends on docx4j at all. It keeps the `pro.verron.office-stamper:engine` coordinates but becomes docx-free; everything docx4j-coupled moved to new provider artifacts — `pro.verron.office-stamper:officestamper-docx4j11` (docx4j 11.5.14) and `pro.verron.office-stamper:officestamper-docx4j17` (docx4j 17.0.2), drop-in equivalents at the `OfficeStamper` level: swap the artifact to change the docx4j line. The providers bring their docx4j dependency transitively, so the manual `docx4j-core`/`docx4j-JAXB-ReferenceImpl` dependencies become unnecessary.
+* **Docx-free public API**: `OfficeStamper` and `StreamStamper` are no longer generic — they exchange docx-free `OfficeDocument` adapters (`OfficeStamper<T>` became `OfficeStamper`, stamping an existing `WordprocessingMLPackage` now wraps it once via `new DocxDocument(wmlPackage)`). Sixteen `pro.verron.officestamper.api` types were reshaped in place; `DocxPart` was removed in favour of `OfficePart`; `AnchoredComment`, `Content`, `Element`, `ElementFactory`, `OfficeDocument`, `RunProperties` and `Tag` are new. `ExceptionResolver` no longer receives the `OfficePart` and returns `Optional<String>`; `CommentProcessorFactory.create` takes the new comment-anchored `CommentProcessorContext` (with `ParagraphProcessorContext` for paragraph/row/table processors).
+* **Removed `forRemoval` API** (deprecated since 3.4): `EvaluationContextFactories` in both the `api` and `preset` packages. Replace `noopFactory()`/`permissiveFactory()`/`defaultFactory()`/`restrictedFactory()` with `setSpelSecurityMode(SecurityMode.PERMISSIVE)` or `.RESTRICTED`; the configuration factory accessors remain the supported extension point for a fully custom SpEL factory.
+* **Entry points**: the provider presets move to `DocxOfficeStampers.standard()`/`full()`/`minimal()`; the old `preset.OfficeStampers` factory is docx-free with changed signatures; the new `api.OfficeStampers.docxStamper()` discovers a registered provider through `ServiceLoader`. The runtime error for a missing provider names the artifact to add.
+* **`utils` is docx-free**: all docx4j-coupled helpers (`WmlFactory`, `OpenPackage`, `ImgUtils`, …) moved into the providers, and 26 deprecated extend-shims keep the pre-4.0 package locations (`utils.{wml,openpackaging,pml,sml}.*`, `experimental.ExperimentalStampers`, and the docx-coupled preset processors/visitors) compiling in `officestamper-docx4j11`.
+
+=== New Features
+
+* **docx4j 17 support**: the `officestamper-docx4j17` provider brings the docx4j 17.x stream (single `docx4j-generated-objects` artifact, `Child` moved to `org.jvnet.jaxb.lang`), previously impossible on the single-engine line.
+* **Makeshift raw-XML provider**: the new `pro.verron.office-stamper:officestamper-xml` module adapts docx archives over raw `org.w3c.dom` trees, without docx4j — the proof that the engine runs on any OOXML object model.
+* **Flavor-agnostic AsciiDoc rendering**: with `pro.verron.asciidoc:asciidoc-docx` 4.1.0 the `toAsciidoc`-style rendering machinery works with either provider; depend on `asciidoc-docx` with `officestamper-docx4j11` or `asciidoc-docx17` with `officestamper-docx4j17`.
+
+=== Documentation and Tooling
+
+* The documentation site gained a dedicated *Migrating from 3.8.x* guide in the compatibility matrix: dependency swap, entry-point moves, per-type API mapping, a before/after custom-processor porting example, and the `utils` upgrade trap.
+* A new CI workflow generates an API-diff report (japicmp) of the engine against 3.9, so the exact public-surface changes stay visible in the pull request.
+
 == {proj}/v3.9[v3.9]
 
 === Improvements and Fixes

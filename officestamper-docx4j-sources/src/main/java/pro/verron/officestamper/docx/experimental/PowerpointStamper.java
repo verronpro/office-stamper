@@ -33,7 +33,16 @@ public class PowerpointStamper
     @Override
     public OfficeDocument stamp(OfficeDocument doc, Object context)
             throws OfficeStamperException {
-        stamp(doc.unwrap(PresentationMLPackage.class), context);
+        PresentationMLPackage presentationMLPackage;
+        try {
+            presentationMLPackage = doc.unwrap(PresentationMLPackage.class);
+        } catch (IllegalArgumentException e) {
+            throw new OfficeStamperException(
+                    "This stamper only stamps PowerPoint templates, but the supplied document " +
+                    "does not wrap a PresentationMLPackage. Use a stamper appropriate for the " +
+                    "document format (see OfficeStampers#stamper(String)).", e);
+        }
+        stamp(presentationMLPackage, context);
         return doc;
     }
 

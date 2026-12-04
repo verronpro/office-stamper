@@ -18,6 +18,8 @@
 * **docx4j 17 support**: the `officestamper-docx4j17` provider brings the docx4j 17.x stream (single `docx4j-generated-objects` artifact, `Child` moved to `org.jvnet.jaxb.lang`), previously impossible on the single-engine line.
 * **Makeshift raw-XML provider**: the new `pro.verron.office-stamper:officestamper-xml` module adapts docx archives over raw `org.w3c.dom` trees, without docx4j — the proof that the engine runs on any OOXML object model.
 * **Flavor-agnostic AsciiDoc rendering**: with `pro.verron.asciidoc:asciidoc-docx` 4.1.0 the `toAsciidoc`-style rendering machinery works with either provider; depend on `asciidoc-docx` with `officestamper-docx4j11` or `asciidoc-docx17` with `officestamper-docx4j17`.
+* **Format-aware provider discovery**: `OfficeStamper` gains a `formats()` capability query (default `"docx"`), and `api.OfficeStampers.stamper(String format)` selects the discovered provider matching the requested format key (`docxStamper()` is its `"docx"` shorthand). Selection fails loudly — naming the discovered providers and their formats — when the classpath has no provider, no provider for the requested format, or several providers claiming the same format (use an explicit factory in that case).
+* **pptx through the SPI**: the experimental PowerPoint stamper is registered as `PptxStamperProvider` in both provider modules next to `DocxStamperProvider`, so `OfficeStampers.stamper("pptx")` reaches it like any other discovered stamper; the format-detecting `openStamper()` now dispatches docx and pptx through that same discovery path (xlsx stays a direct instantiation).
 
 === Documentation and Tooling
 

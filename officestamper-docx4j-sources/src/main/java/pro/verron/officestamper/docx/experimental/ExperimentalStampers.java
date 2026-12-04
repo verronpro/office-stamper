@@ -95,11 +95,20 @@ public class ExperimentalStampers {
 
     private static OfficeDocument stampAny(OfficeDocument doc, Object context) {
         var pkg = doc.unwrap(OpcPackage.class);
-        if (pkg instanceof PresentationMLPackage) return pptxPackageStamper().stamp(doc, context);
+        if (pkg instanceof PresentationMLPackage) return discovered("pptx").stamp(doc, context);
         if (pkg instanceof SpreadsheetMLPackage) return xlsxPackageStamper().stamp(doc, context);
-        if (pkg instanceof WordprocessingMLPackage) return DOCX_STAMPER.stamp(doc, context);
+        if (pkg instanceof WordprocessingMLPackage) return discovered("docx").stamp(doc, context);
         throw new OfficeStamperException(
                 "Unsupported OOXML package type: " + pkg.getClass().getName());
+    }
+
+    /// Routes the docx and pptx dispatches through the format-aware discovery
+    /// seam ([pro.verron.officestamper.api.OfficeStampers#stamper(String)]) so
+    /// the open-format entry point exercises exactly the mechanism a caller
+    /// would use; the xlsx stamper has no discovery-registered provider yet and
+    /// stays direct.
+    private static OfficeStamper discovered(String format) {
+        return pro.verron.officestamper.api.OfficeStampers.stamper(format);
     }
 
     private static void save(OfficeDocument doc, OutputStream out) {

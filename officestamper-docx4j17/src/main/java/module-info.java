@@ -28,5 +28,6 @@ module pro.verron.officestamper.docx4j17 {
     exports pro.verron.officestamper.docx.preset.resolvers.image to pro.verron.officestamper.docx4j17.test;
     opens pro.verron.officestamper.docx to org.junit.platform.commons;
 
-    provides pro.verron.officestamper.api.OfficeStamper with pro.verron.officestamper.docx.DocxStamperProvider;
+    provides pro.verron.officestamper.api.OfficeStamper with pro.verron.officestamper.docx.DocxStamperProvider,
+            pro.verron.officestamper.docx.PptxStamperProvider;
 }

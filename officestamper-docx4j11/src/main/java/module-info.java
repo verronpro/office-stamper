@@ -46,5 +46,6 @@ module pro.verron.officestamper.docx4j11 {
     exports pro.verron.officestamper.preset.postprocessors.cleanfootnotes;
     exports pro.verron.officestamper.preset.resolvers.image;
 
-    provides pro.verron.officestamper.api.OfficeStamper with pro.verron.officestamper.docx.DocxStamperProvider;
+    provides pro.verron.officestamper.api.OfficeStamper with pro.verron.officestamper.docx.DocxStamperProvider,
+            pro.verron.officestamper.docx.PptxStamperProvider;
 }

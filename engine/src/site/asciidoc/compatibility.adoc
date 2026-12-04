@@ -53,6 +53,16 @@ Each provider is the ONLY place that knows about `org.docx4j`; it adapts docx4j 
 to the api and registers the docx processors, resolvers and preprocessors you know from
 previous releases (`DocxOfficeStampers.standard()` replaces the old `OfficeStampers` presets).
 
+Discovery is format-aware. Providers implement the ServiceLoader interface
+`pro.verron.officestamper.api.OfficeStamper` and declare the template formats they stamp
+through `OfficeStamper.formats()` (lowercase keys such as `"docx"`, `"pptx"` — the default
+stays `"docx"` for docx-only providers). The engine entry point
+`OfficeStampers.stamper("docx")` (and the shorthand `OfficeStampers.docxStamper()`)
+selects the provider matching the requested key and fails loudly — naming the discovered
+providers and their formats — when the classpath has no provider, no provider for that
+format, or several providers claiming the same format (in the ambiguous case, use the
+explicit factory of one provider module instead of discovery).
+
 Most users should depend on one provider, which pulls the engine transitively.
 The engine alone is useful only if you plan to write your own provider for another OOXML library.
 If you also use the `toAsciidoc`-style rendering machinery, note that since
@@ -217,7 +227,12 @@ package types. The provider supplies `PptxDocument` and `XlsxDocument` adapters;
 native access to the stamped package remains available through
 `OfficeDocument.unwrap(Class)` (e.g. `stamped.unwrap(PresentationMLPackage.class)`).
 `openStamper()` is a format-detecting entry point: it loads the template as a generic
-OOXML package and dispatches to the docx, pptx or xlsx stamper.
+OOXML package and dispatches to the docx, pptx or xlsx stamper. The docx and pptx
+dispatches route through the same format-aware discovery the API offers callers
+(`OfficeStampers.stamper(format)`), and the pptx stamper itself is registered as a
+`PptxStamperProvider` in both provider modules next to `DocxStamperProvider` — so
+`OfficeStampers.stamper("pptx")` is a supported way to obtain it. The xlsx stamper
+has no discovery-registered provider yet and stays a direct instantiation.
 
 These stampers remain experimental:
 

@@ -38,12 +38,12 @@ Notes:
 
 Starting with 4.0, Office‑stamper is split in two Maven artifacts:
 
-* `pro.verron:engine` — the stamping engine itself. It has *no* docx4j dependency at all:
+* `pro.verron.office-stamper:engine` — the stamping engine itself. It has *no* docx4j dependency at all:
   it owns the SpEL machinery, the processor pipeline, the resolvers and the
   `pro.verron.officestamper.api` contracts. It runs on any OOXML object model you can adapt.
-* `pro.verron:officestamper-docx4j11` — the docx4j 11.x provider
+* `pro.verron.office-stamper:officestamper-docx4j11` — the docx4j 11.x provider
   (tested against 11.5.14).
-* `pro.verron:officestamper-docx4j17` — the docx4j 17.x provider
+* `pro.verron.office-stamper:officestamper-docx4j17` — the docx4j 17.x provider
   (tested against 17.0.2). In docx4j 17 every JAXB object model (wml, dml, pml, sml)
   ships in the single `docx4j-generated-objects` artifact and the parent-tracking
   `Child` interface moved to `org.jvnet.jaxb.lang`; both providers are drop-in
@@ -66,13 +66,18 @@ In 3.8.x you depended on `pro.verron.office-stamper:engine` and added docx4j you
 the engine contained everything, and `pro.verron.officestamper.preset.OfficeStampers`
 was the entry point. The 4.0 migration is:
 
-. *Dependency*: replace `pro.verron:engine` with
-  `pro.verron:officestamper-docx4j11` (or `-docx4j17`).
+. *Dependency*: replace `pro.verron.office-stamper:engine` with
+  `pro.verron.office-stamper:officestamper-docx4j11` (or `-docx4j17`).
   The manual `docx4j-core` / `docx4j-JAXB-ReferenceImpl` dependencies become unnecessary —
   the provider brings the right docx4j line itself.
   The `engine` artifact still exists (the provider depends on it), but depending on it alone
   fails at runtime with `No OfficeStamper provider found on the classpath` — that error is the
   signal that the provider artifact is missing.
+. *The `pro.verron.office-stamper:utils` trap*: `utils` keeps its Maven coordinates but 4.0 `utils` is
+  docx-free — every class it lost, and the pre-4.0 shims, now live in the provider artifact.
+  Depend on `officestamper-docx4j11` (which pulls the new `utils` itself) and do not keep a
+  standalone 3.x `utils` next to 4.0 modules: mixing the docx4j-coupled 3.9 `utils` with the
+  4.0 engine produces duplicate/missing-class errors that name no obvious cause.
 . *Entry point*: `OfficeStampers.docxStamper()` becomes `DocxOfficeStampers.standard()`.
   The old `pro.verron.officestamper.preset.OfficeStampers` name still exists but is now the
   docx-free factory — its method signatures changed, so calls must move to the new name.
@@ -143,6 +148,54 @@ was the entry point. The 4.0 migration is:
   `pro.verron.officestamper.preset` (`OfficeStampers`, `Preprocessors`, `Postprocessors`)
   cannot be re-created at their old location because the package is owned by the engine's
   docx-free preset — they moved to `docx.preset`.
+
+=== Example: porting a custom comment processor
+
+Custom-processor porting is the largest migration cost, but the changes are localized to
+the processor bodies. Below is the built-in `replaceWith` processor, before (3.9) and
+after (4.0). The three recurring moves are visible: the narrowed context type
+(`ProcessorContext` → `CommentProcessorContext`), the comment accessor renames
+(`getStartTagRun()`/`getCommentRangeEnd()` → `startAnchor()`/`endAnchor()`), and element
+creation through the docx-free `ElementFactory` instead of the docx4j-typed
+`WmlFactory` helpers.
+
+.Before — 3.9
+[source,java]
+----
+public ReplaceWithProcessor(ProcessorContext processorContext) {
+    super(processorContext);
+}
+
+@Override
+public void replaceWith(@Nullable String expression) {
+    if (expression == null) throw new OfficeStamperException("Cannot replace with null expression");
+    var from = comment().getStartTagRun();
+    var to = comment().getCommentRangeEnd();
+    paragraph().replace(from, to, new Insert(newRun(expression)));  // docx4j WmlFactory.newRun
+}
+----
+
+.After — 4.0
+[source,java]
+----
+public ReplaceWithProcessor(CommentProcessorContext processorContext) {
+    super(processorContext);
+}
+
+@Override
+public void replaceWith(@Nullable String expression) {
+    if (expression == null) throw new OfficeStamperException("Cannot replace with null expression");
+    var from = comment().startAnchor();
+    var to = comment().endAnchor();
+    var run = context().part().factory().run(expression);           // docx-free ElementFactory
+    paragraph().replace(from, to, new Insert(run));
+}
+----
+
+Run creation had no docx-free counterpart in `utils` because it is document-coupled — the
+part's `ElementFactory`, reached through the context, replaces those helpers. Compile
+errors in your processors will point at exactly these spots; iterate until the module
+compiles, then re-run your stamping tests.
 
 == Processing order
 

@@ -51,19 +51,19 @@ public interface TestFlavor {
     /// Flattens the paragraphs of a main document part, in document order.
     List<P> paragraphs(MainDocumentPart mainDocumentPart);
 
-    /// Wraps a native WordprocessingMLPackage into a docx-free document.
+    /// Wraps a native WordprocessingMLPackage into a docx4j-free document.
     OfficeDocument docx(WordprocessingMLPackage pkg);
 
     /// Loads a Word document from a stream.
     OfficeDocument loadWord(InputStream in);
 
-    /// Wraps a native PresentationMLPackage into a docx-free document.
+    /// Wraps a native PresentationMLPackage into a docx4j-free document.
     OfficeDocument pptx(PresentationMLPackage pkg);
 
     /// Loads a PowerPoint document from a stream.
     OfficeDocument loadPowerPoint(InputStream in);
 
-    /// Wraps a native SpreadsheetMLPackage into a docx-free document.
+    /// Wraps a native SpreadsheetMLPackage into a docx4j-free document.
     OfficeDocument xlsx(SpreadsheetMLPackage pkg);
 
     /// The provider's experimental stream stamper (pptx).

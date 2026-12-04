@@ -15,7 +15,7 @@ import static java.util.Optional.ofNullable;
 /// Utility class for image-related operations such as format detection and
 /// content type mapping.
 ///
-/// This class is docx-free: it only relies on `javax.imageio` (java.desktop)
+/// This class is docx4j-free: it only relies on `javax.imageio` (java.desktop)
 /// and plain string constants, so any flavor implementation can reuse it.
 public class ImgUtils {
 

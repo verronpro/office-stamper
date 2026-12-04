@@ -74,17 +74,17 @@ was the entry point. The 4.0 migration is:
   fails at runtime with `No OfficeStamper provider found on the classpath` — that error is the
   signal that the provider artifact is missing.
 . *The `pro.verron.office-stamper:utils` trap*: `utils` keeps its Maven coordinates but 4.0 `utils` is
-  docx-free — every class it lost, and the pre-4.0 shims, now live in the provider artifact.
+  docx4j-free — every class it lost, and the pre-4.0 shims, now live in the provider artifact.
   Depend on `officestamper-docx4j11` (which pulls the new `utils` itself) and do not keep a
   standalone 3.x `utils` next to 4.0 modules: mixing the docx4j-coupled 3.9 `utils` with the
   4.0 engine produces duplicate/missing-class errors that name no obvious cause.
 . *Entry point*: `OfficeStampers.docxStamper()` becomes `DocxOfficeStampers.standard()`.
   The old `pro.verron.officestamper.preset.OfficeStampers` name still exists but is now the
-  docx-free factory — its method signatures changed, so calls must move to the new name.
+  docx4j-free factory — its method signatures changed, so calls must move to the new name.
   The docx4j-typed `docxPackageStamper` convenience entry points (no-arg and
   configuration-taking) were also removed — see the genericity bullet below for the
   replacement.
-. *`OfficeStamper` and `StreamStamper` are no longer generic.* They exchange docx-free
+. *`OfficeStamper` and `StreamStamper` are no longer generic.* They exchange docx4j-free
   `OfficeDocument` adapters, so the type parameter carried no information anymore:
   `OfficeStamper<T>` became `OfficeStamper` (`OfficeDocument stamp(OfficeDocument, Object)`),
   and `StreamStamper<T>` became `StreamStamper`. The docx4j-typed
@@ -122,13 +122,13 @@ was the entry point. The 4.0 migration is:
   * `CommentProcessorFactory.create` takes the new `CommentProcessorContext` (comment
     processors always operate on an anchored comment) instead of `ProcessorContext`.
   What also changed is the *shape* of the document contract types — every docx4j parameter and return
-  type was replaced by a docx-free adapter — so custom processors written against raw
+  type was replaced by a docx4j-free adapter — so custom processors written against raw
   docx4j types must be ported; the compile errors are localized to those processor bodies.
   Per-type mapping:
   * *Image resolver*: since 4.0 the image resolver lives with the docx preset and is
     registered by the PROVIDER — `DocxOfficeStampers.standard()` (and the other provider
     presets) already install it, so templates with images work out of the box. The
-    docx-free engine ships no image resolver: to customise it, use
+    docx4j-free engine ships no image resolver: to customise it, use
     `addResolver(ImageResolver)` from the provider preset or override the resolver list.
   * *Reshaped, same FQCN*: `Comment`, `CommentHooker`, `CommentRemover`,
     `CommentProcessor`, `ContextTree`, `Hook`, `HookRemover`, `Hooks`, `Insert`,
@@ -147,7 +147,7 @@ was the entry point. The 4.0 migration is:
   became provider adapters; and the docx-coupled factory classes that lived directly in
   `pro.verron.officestamper.preset` (`OfficeStampers`, `Preprocessors`, `Postprocessors`)
   cannot be re-created at their old location because the package is owned by the engine's
-  docx-free preset — they moved to `docx.preset`.
+  docx4j-free preset — they moved to `docx.preset`.
 
 === Example: porting a custom comment processor
 
@@ -156,7 +156,7 @@ the processor bodies. Below is the built-in `replaceWith` processor, before (3.9
 after (4.0). The three recurring moves are visible: the narrowed context type
 (`ProcessorContext` → `CommentProcessorContext`), the comment accessor renames
 (`getStartTagRun()`/`getCommentRangeEnd()` → `startAnchor()`/`endAnchor()`), and element
-creation through the docx-free `ElementFactory` instead of the docx4j-typed
+creation through the docx4j-free `ElementFactory` instead of the docx4j-typed
 `WmlFactory` helpers.
 
 .Before — 3.9
@@ -187,12 +187,12 @@ public void replaceWith(@Nullable String expression) {
     if (expression == null) throw new OfficeStamperException("Cannot replace with null expression");
     var from = comment().startAnchor();
     var to = comment().endAnchor();
-    var run = context().part().factory().run(expression);           // docx-free ElementFactory
+    var run = context().part().factory().run(expression);           // docx4j-free ElementFactory
     paragraph().replace(from, to, new Insert(run));
 }
 ----
 
-Run creation had no docx-free counterpart in `utils` because it is document-coupled — the
+Run creation had no docx4j-free counterpart in `utils` because it is document-coupled — the
 part's `ElementFactory`, reached through the context, replaces those helpers. Compile
 errors in your processors will point at exactly these spots; iterate until the module
 compiles, then re-run your stamping tests.
@@ -211,7 +211,7 @@ The provider artifact also carries the experimental `ExperimentalStampers`
 (`pptxStamper()`, `xlsxPackageStamper()`, `openStamper()`), used by the command‑line
 interface for `.pptx` templates.
 
-Since 4.0, their signatures are expressed over the docx-free `OfficeDocument`
+Since 4.0, their signatures are expressed over the docx4j-free `OfficeDocument`
 abstraction — the same contract the engine uses for docx — instead of raw docx4j
 package types. The provider supplies `PptxDocument` and `XlsxDocument` adapters;
 native access to the stamped package remains available through

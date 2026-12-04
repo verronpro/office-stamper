@@ -1,6 +1,5 @@
 package pro.verron.officestamper.docx;
 
-import org.jspecify.annotations.NonNull;
 import pro.verron.officestamper.api.OfficeDocument;
 import pro.verron.officestamper.api.OfficeStamper;
 import pro.verron.officestamper.docx.experimental.PowerpointStamper;
@@ -27,8 +26,7 @@ public class PptxStamperProvider
     private final OfficeStamper delegate = new PowerpointStamper();
 
     @Override
-    public OfficeDocument stamp(@NonNull OfficeDocument document,
-                                @NonNull Object contextRoot) {
+    public OfficeDocument stamp(OfficeDocument document, Object contextRoot) {
         return delegate.stamp(document, contextRoot);
     }
 

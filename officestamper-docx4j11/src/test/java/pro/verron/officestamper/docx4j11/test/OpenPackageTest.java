@@ -24,13 +24,23 @@ class OpenPackageTest {
         return pool.size();
     }
 
-    private static void awaitCollection(WeakReference<?> reference) {
-        // System.gc() performs a synchronous full GC on HotSpot, so a bounded
-        // number of passes clears the reference once nothing strong remains.
-        for (var i = 0; i < 50 && reference.get() != null; i++) {
+    private static void awaitCollection(WeakReference<?> reference,
+                                        int expectedPoolSize)
+            throws ReflectiveOperationException {
+        // Clearing a WeakReference is one thing; the JVM reference-handler
+        // thread enqueues it into the pool's WeakHashMap queue ASYNCHRONOUSLY
+        // afterwards, and WeakHashMap only expunges stale entries on access.
+        // A bounded number of full-GC passes (each System.gc() is a
+        // synchronous full GC on HotSpot) gives that handoff time to complete.
+        for (var i = 0;
+             i < 50 && (reference.get() != null
+                        || poolSize() != expectedPoolSize);
+             i++) {
             System.gc();
         }
         assertNull(reference.get(), "the document was not collectable");
+        assertEquals(expectedPoolSize, poolSize(),
+                     "the pool must not retain dropped documents");
     }
 
     @Test
@@ -53,7 +63,6 @@ class OpenPackageTest {
         // The local slot must be cleared explicitly: the JVM may keep locals
         // strongly reachable past their scope, which would defeat the test.
         document = null;
-        awaitCollection(reference);
-        assertEquals(baseline, poolSize(), "the pool must not retain dropped documents");
+        awaitCollection(reference, baseline);
     }
 }

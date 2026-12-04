@@ -12,6 +12,10 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 /// Pins the pre-3.4 compatibility shims: the deprecated classes under the old
 /// package locations must resolve to the relocated provider implementations,
 /// so code written against the single-artifact 3.3.x line keeps compiling.
+///
+/// Referencing the shims is the point of this test, so the "deprecated and
+/// marked for removal" javac warnings are suppressed for the whole class.
+@SuppressWarnings("removal")
 class CompatibilityShimsTest {
 
     @Test

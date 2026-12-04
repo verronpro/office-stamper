@@ -1,5 +1,6 @@
 package pro.verron.officestamper.api;
 
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -18,7 +19,8 @@ class OfficeStampersTest {
     private static OfficeStamper stamper(Set<String> formats) {
         return new OfficeStamper() {
             @Override
-            public OfficeDocument stamp(OfficeDocument template, Object context) {
+            public OfficeDocument stamp(@NonNull OfficeDocument template,
+                                        @NonNull Object context) {
                 throw new UnsupportedOperationException();
             }
 
@@ -33,7 +35,8 @@ class OfficeStampersTest {
     void defaultFormatsIsDocx() {
         var legacy = new OfficeStamper() {
             @Override
-            public OfficeDocument stamp(OfficeDocument template, Object context) {
+            public OfficeDocument stamp(@NonNull OfficeDocument template,
+                                        @NonNull Object context) {
                 throw new UnsupportedOperationException();
             }
         };
@@ -71,8 +74,9 @@ class OfficeStampersTest {
     void selectThrowsOnAmbiguity() {
         var a = stamper(Set.of("docx"));
         var b = stamper(Set.of("docx", "pptx"));
+        var providers = List.of(a, b);
         var e = assertThrows(IllegalStateException.class,
-                             () -> OfficeStampers.select(List.of(a, b), "docx"));
+                             () -> OfficeStampers.select(providers, "docx"));
         assertTrue(e.getMessage()
                     .contains("Ambiguous"));
         assertTrue(e.getMessage()

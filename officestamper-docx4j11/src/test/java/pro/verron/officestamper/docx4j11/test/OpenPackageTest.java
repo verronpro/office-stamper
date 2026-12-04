@@ -24,11 +24,11 @@ class OpenPackageTest {
         return pool.size();
     }
 
-    private static void awaitCollection(WeakReference<?> reference)
-            throws InterruptedException {
-        for (var i = 0; i < 20 && reference.get() != null; i++) {
+    private static void awaitCollection(WeakReference<?> reference) {
+        // System.gc() performs a synchronous full GC on HotSpot, so a bounded
+        // number of passes clears the reference once nothing strong remains.
+        for (var i = 0; i < 50 && reference.get() != null; i++) {
             System.gc();
-            Thread.sleep(20);
         }
         assertNull(reference.get(), "the document was not collectable");
     }

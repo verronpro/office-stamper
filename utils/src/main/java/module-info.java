@@ -1,4 +1,4 @@
-/// Docx-free low-level utility classes shared across the OfficeStamper modules.
+/// Docx4j-free low-level utility classes shared across the OfficeStamper modules.
 ///
 /// This module holds only utilities that do NOT depend on any OOXML library:
 /// functional programming helpers, iterator implementations, SVG processing

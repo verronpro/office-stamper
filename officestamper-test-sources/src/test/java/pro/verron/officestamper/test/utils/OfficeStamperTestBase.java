@@ -37,12 +37,12 @@ public class OfficeStamperTestBase {
         return DocxCompiler.toAsciidoc(pkg, skipComments, false);
     }
 
-    /// Renders a docx-free [OfficeDocument] (e.g. the result of a stamper call).
+    /// Renders a docx4j-free [OfficeDocument] (e.g. the result of a stamper call).
     public static String toAsciidoc(OfficeDocument doc) {
         return toAsciidoc(doc.unwrap(WordprocessingMLPackage.class), false);
     }
 
-    /// Renders a docx-free [OfficeDocument] with control over comment emission.
+    /// Renders a docx4j-free [OfficeDocument] with control over comment emission.
     public static String toAsciidoc(OfficeDocument doc, boolean skipComments) {
         return toAsciidoc(doc.unwrap(WordprocessingMLPackage.class), skipComments);
     }

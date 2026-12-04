@@ -20,7 +20,7 @@ import java.io.OutputStream;
 /// Experimental stampers for PowerPoint presentations and Excel templates, plus a
 /// format-detecting entry point covering all supported OOXML formats.
 ///
-/// The stamper types are expressed over the docx-free [OfficeDocument] abstraction,
+/// The stamper types are expressed over the docx4j-free [OfficeDocument] abstraction,
 /// the same contract the engine uses for docx: provider-specific implementations
 /// ([PptxDocument], [XlsxDocument]) wrap the native package, and native access
 /// remains available through [OfficeDocument#unwrap(Class)].

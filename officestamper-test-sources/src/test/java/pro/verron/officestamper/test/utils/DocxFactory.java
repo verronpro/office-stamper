@@ -26,7 +26,7 @@ public class DocxFactory {
     ///
     /// @param asciidoc AsciiDoc string
     ///
-    /// @return a docx-free OfficeDocument wrapping the generated package
+    /// @return a docx4j-free OfficeDocument wrapping the generated package
     public static OfficeDocument makeWordResource(String asciidoc) {
         // Extract comment macros and strip them from the AsciiDoc before
         // compilation

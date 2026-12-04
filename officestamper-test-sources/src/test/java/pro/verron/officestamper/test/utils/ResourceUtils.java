@@ -53,7 +53,7 @@ public class ResourceUtils {
     /// Retrieves a WordprocessingMLPackage from the specified resource path.
     ///
     /// @param path the path of the resource
-    /// @return a docx-free OfficeDocument wrapping the loaded Word template
+    /// @return a docx4j-free OfficeDocument wrapping the loaded Word template
     public static OfficeDocument getWordResource(String path) {
         return getWordResource(Path.of(path));
     }
@@ -61,7 +61,7 @@ public class ResourceUtils {
     /// Retrieves a WordprocessingMLPackage from the specified resource path.
     ///
     /// @param path the path of the resource
-    /// @return a docx-free OfficeDocument wrapping the loaded Word template
+    /// @return a docx4j-free OfficeDocument wrapping the loaded Word template
     public static OfficeDocument getWordResource(Path path) {
         var templateStream = getResource(path);
         return Flavor.get().loadWord(templateStream);
@@ -70,7 +70,7 @@ public class ResourceUtils {
     /// Retrieves a PresentationMLPackage from the specified resource path.
     ///
     /// @param path the path of the resource
-    /// @return a docx-free OfficeDocument wrapping the loaded presentation
+    /// @return a docx4j-free OfficeDocument wrapping the loaded presentation
     public static OfficeDocument getPowerPointResource(Path path) {
         var templateStream = getResource(path);
         return Flavor.get().loadPowerPoint(templateStream);

@@ -30,7 +30,7 @@ module pro.verron.officestamper.docx4j11 {
     // written against the single-artifact 3.x line keeps compiling. Every shim
     // extends the corresponding docx.* class above. Note: the image utilities are
     // NOT shims — they returned to their pre-4.0 home in pro.verron.officestamper.utils
-    // (module pro.verron.officestamper.utils) as docx-free classes.
+    // (module pro.verron.officestamper.utils) as docx4j-free classes.
     exports pro.verron.officestamper.utils.wml;
     exports pro.verron.officestamper.utils.openpackaging;
     exports pro.verron.officestamper.utils.pml;

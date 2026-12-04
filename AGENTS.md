@@ -10,7 +10,7 @@ Maven modules:
 - `engine` — public API and core processing. Entry points: `OfficeStampers` (factory) and
   `OfficeStamperConfigurations` (presets `minimal()`, `standard()`, `full()`).
 - `officestamper-docx4j11` / `officestamper-docx4j17` — docx4j providers (engine + matching
-  docx4j transitively); the engine itself is docx-free.
+  docx4j transitively); the engine itself is docx4j-free.
 - `officestamper-docx4j-sources` — flavor-neutral docx adapter sources shared by both providers,
   which compile them via `build-helper-maven-plugin add-source` (never built, installed or
   published on its own; the only flavor-dependent class, `docx.JaxbCompat`, lives per-flavor).

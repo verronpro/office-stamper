@@ -11,10 +11,13 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/// Exercises the format-aware selection logic of [OfficeStampers] directly
-/// (package-private [#select]), covering the three failure modes and the
-/// happy path without a real ServiceLoader.
-class OfficeStampersTest {
+/// Exercises the format-aware selection logic of {@link OfficeStampers}
+/// directly (via its package-private select helper), covering the three
+/// failure modes and the happy path without a real ServiceLoader.
+///
+/// Public so the site's test-javadoc report finds a documented type in this
+/// module's test sources.
+public class OfficeStampersTest {
 
     private static OfficeStamper stamper(Set<String> formats) {
         return new OfficeStamper() {

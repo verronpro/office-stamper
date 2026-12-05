@@ -19,7 +19,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /// Validates the makeshift raw-XML provider end to end through the stream stamper: proves the
 /// decoupled engine + provider SPI is sufficient to stamp documents by manipulating the OOXML
 /// XML directly, without docx4j.
-class XmlStamperTest {
+///
+/// Public so the site's test-javadoc report finds a documented type in this
+/// module's test sources.
+public class XmlStamperTest {
 
     private static final String W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 

@@ -441,11 +441,25 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <!-- Mirror the build-phase javadoc configuration: the module
+                         descriptors carry qualified exports to the provider test
+                         modules, which are not on the site-generation module path,
+                         and the test module descriptors themselves cannot be
+                         resolved by the test-javadoc run ("module not found"). -->
+                    <sourceFileExcludes>
+                        <sourceFileExclude>**/module-info.java</sourceFileExclude>
+                    </sourceFileExcludes>
+                </configuration>
                 <reportSets>
                     <reportSet>
                         <reports>
+                            <!-- javadoc only: the test-javadoc report cannot document
+                                 the provider test sources, which compile under test
+                                 module descriptors that are not on the site-generation
+                                 module path ("module not found"), and nothing in the
+                                 site links to testapidocs. -->
                             <report>javadoc</report>
-                            <report>test-javadoc</report>
                         </reports>
                     </reportSet>
                 </reportSets>

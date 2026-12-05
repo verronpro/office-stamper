@@ -8,8 +8,9 @@ import java.util.Set;
 
 /// ServiceLoader provider for the PowerPoint implementation of the OfficeStamper SPI.
 ///
-/// Registered in the module descriptors of the docx4j 11 and 17 provider
-/// modules (alongside [DocxStamperProvider]); loaded by
+/// Registered in `META-INF/services/pro.verron.officestamper.api.OfficeStamper`
+/// and in the module descriptors of the docx4j 11 and 17 provider modules
+/// (alongside [DocxStamperProvider]); loaded by
 /// [pro.verron.officestamper.api.OfficeStampers#stamper(String)] with the
 /// `"pptx"` format key.
 ///

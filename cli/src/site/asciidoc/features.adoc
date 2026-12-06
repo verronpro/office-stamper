@@ -23,4 +23,6 @@ Maven profiles (`windows-exe`, `windows-portable`).
 == Related
 
 * xref:quickstart-windows.adoc[Quickstart (Windows)] — install and stamp in ~5 minutes.
+* xref:quickstart-macos.adoc[Quickstart (macOS)] — build from source and stamp in ~5 minutes.
+* xref:quickstart-linux.adoc[Quickstart (Linux)] — build from source and stamp in ~5 minutes.
 * `engine` — the core templating engine the CLI drives.

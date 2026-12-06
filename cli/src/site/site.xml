@@ -23,6 +23,8 @@
             <item name="Features" href="features.html"/>
             <item name="Examples" href="examples.html"/>
             <item name="Quickstart (Windows)" href="quickstart-windows.html"/>
+            <item name="Quickstart (macOS)" href="quickstart-macos.html"/>
+            <item name="Quickstart (Linux)" href="quickstart-linux.html"/>
         </menu>
 
         <!-- Modules and Reports menus will aggregate content from all modules -->

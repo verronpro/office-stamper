@@ -1,4 +1,4 @@
-\= Office-stamper Quickstart (Windows)
+= Office-stamper Quickstart (Windows)
 
 This page helps first‑time Windows users stamp their first document in ~5 minutes.
 
@@ -14,7 +14,7 @@ This page helps first‑time Windows users stamp their first document in ~5 minu
 - Windows 10 or 11
 - No Java required when using our bundled builds (Installer or Portable)
 
-If you plan to run the fat JAR directly, you’ll need a JDK (Java 17+ recommended).
+If you plan to run the fat JAR directly, you’ll need a JDK (Java 25) on your `PATH`.
 
 == Install the CLI (pick one)
 
@@ -62,7 +62,7 @@ Open PowerShell in that folder and run:
 
 [source,powershell]
 ----
-./officestamper.exe `
+./officestamper.exe stamp `
   -t template.docx `
   -d data.json `
   -o output.docx
@@ -74,7 +74,7 @@ Tip: If you don’t have a template yet, try the built‑in demo:
 
 [source,powershell]
 ----
-./officestamper.exe -t diagnostic -d diagnostic -o diag.docx
+./officestamper.exe stamp -t diagnostic -d diagnostic -o diag.docx
 ----
 
 === 3) Directory data (multi‑stamp)
@@ -86,7 +86,7 @@ Point `-d` to a directory to stamp multiple outputs:
 
 [source,powershell]
 ----
-./officestamper.exe -t report.docx -d .\data-dir -o .\out
+./officestamper.exe stamp -t report.docx -d .\data-dir -o .\out
 ----
 
 Output naming rules:
@@ -103,7 +103,7 @@ No output file is produced.
 
 [source,powershell]
 ----
-./officestamper.exe -t template.docx -d data.json --dry-run
+./officestamper.exe stamp -t template.docx -d data.json --dry-run
 ----
 
 == Structured JSON logs (for automation/CI)
@@ -112,7 +112,7 @@ Emit structured logs to stdout with `--log-format json`:
 
 [source,powershell]
 ----
-./officestamper.exe -t template.docx -d data.json -o output.docx --log-format json
+./officestamper.exe stamp -t template.docx -d data.json -o output.docx --log-format json
 ----
 
 Minimal line schema (one JSON object per line):
@@ -156,4 +156,6 @@ Bundled Windows builds already include the runtime and typical parsers; if YAML 
 == Next steps
 
 - Back to overview: link:index.html[CLI module site]
+- macOS users: xref:quickstart-macos.adoc[Quickstart (macOS)]
+- Linux users: xref:quickstart-linux.adoc[Quickstart (Linux)]
 - Explore the engine capabilities: link:../../engine/src/site/asciidoc/index.adoc[Engine docs]

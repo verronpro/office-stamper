@@ -1,0 +1,221 @@
+= Office-stamper Quickstart (macOS)
+
+This page helps first-time macOS users stamp their first document in ~5 minutes.
+
+== What you'll do
+
+1. Install a JDK (Java 25)
+2. Build the CLI from source
+3. Run one command to stamp a DOCX template with JSON data
+4. Validate a template without writing any output (dry-run)
+5. Optional: emit structured JSON logs (for automation/CI)
+
+== Prerequisites
+
+- macOS 13 (Ventura) or newer, Intel or Apple Silicon
+- A JDK 25 — the CLI bytecode targets Java 25
+- Apache Maven 3.9+ for the source build
+
+[NOTE]
+====
+The only prebuilt native package published today is the Windows portable EXE.
+On macOS the CLI runs as a platform-independent JAR from a JDK; there is no
+notarized `.app` bundle yet.
+====
+
+== Install the JDK
+
+With Homebrew:
+
+[source,bash]
+----
+brew install --cask temurin
+----
+
+Or with SDKMAN:
+
+[source,bash]
+----
+sdk install java 25-tem
+sdk use java 25-tem
+----
+
+Verify the version:
+
+[source,bash]
+----
+java -version
+----
+
+The output must report `25`. Homebrew's Temurin is a universal build: it runs
+natively on Apple Silicon, no Rosetta needed.
+
+== Get the CLI
+
+Build the CLI and its modules from source:
+
+[source,bash]
+----
+git clone https://github.com/verronpro/office-stamper.git
+cd office-stamper
+mvn -pl cli -am package -DskipTests
+----
+
+The runnable JAR lands in `cli/target/cli-<VERSION>.jar` and loads its
+dependencies from `cli/target/lib/`. Run it from the repository root, or point
+the alias below at the JAR's absolute path.
+
+TIP: Define a shell alias so the rest of this page reads like the other
+platforms:
+
+[source,bash]
+----
+alias officestamper='java -jar "$HOME/office-stamper/cli/target/cli-<VERSION>.jar"'
+----
+
+== Your first stamp (5 minutes)
+
+We'll create a tiny JSON file and stamp a DOCX template.
+
+=== 1) Prepare sample files
+
+Create a working folder, for example `~/os-demo`, and place:
+
+- `template.docx` — any Office-stamper template (DOCX).
+If you don't have one yet, use the built-in `diagnostic` sample in the next step.
+- `data.json` — for example:
+
+[source,json]
+----
+{ "customer": { "name": "Ada Lovelace" }, "items": [ {"name": "Consulting", "qty": 1, "price": 1000 } ] }
+----
+
+=== 2) Run the CLI
+
+The `stamp` subcommand does the work:
+
+[source,bash]
+----
+java -jar cli/target/cli-<VERSION>.jar stamp \
+  -t template.docx \
+  -d data.json \
+  -o output.docx
+----
+
+This writes `output.docx` in the current directory.
+
+Tip: If you don't have a template yet, try the built-in demo (no input files
+needed):
+
+[source,bash]
+----
+java -jar cli/target/cli-<VERSION>.jar stamp -t diagnostic -d diagnostic -o diag.docx
+----
+
+=== 3) Directory data (multi-stamp)
+
+Point `-d` to a directory to stamp multiple outputs:
+
+- Each top-level supported file becomes its own context → one output per file
+- Each immediate subfolder is merged recursively into a single context → one output per subfolder
+
+[source,bash]
+----
+java -jar cli/target/cli-<VERSION>.jar stamp -t report.docx -d ./data-dir -o ./out
+----
+
+Output naming rules:
+
+- If `-o` is an existing directory → writes `<itemName>.<ext>` inside it
+- If `-o` is a single file `report.docx` → writes `report-<itemName>.<ext>` next to it
+- If `-o` doesn't exist and has no extension → treated as a directory and created
+
+== Validate without writing output (dry-run)
+
+Use `--dry-run` to validate template + data strictly.
+Unresolved placeholders cause a non-zero exit code.
+No output file is produced.
+
+[source,bash]
+----
+java -jar cli/target/cli-<VERSION>.jar stamp -t template.docx -d data.json --dry-run
+----
+
+== Structured JSON logs (for automation/CI)
+
+Emit structured logs to stdout with `--log-format json`:
+
+[source,bash]
+----
+java -jar cli/target/cli-<VERSION>.jar stamp -t template.docx -d data.json -o output.docx --log-format json
+----
+
+Minimal line schema (one JSON object per line):
+
+[source,json]
+----
+{ "ts": "2026-04-23T00:00:00Z", "level": "info|warn|error", "msg": "<message>",
+  "fields": { "template": "<path|diagnostic>", "data": "<path|diagnostic>",
+               "output": "<path|dir|none>", "dryRun": true,
+               "itemName": "<name when multi-stamp>", "durationMs": 123,
+               "error": "<message if any>" } }
+----
+
+== Machine-readable reports
+
+Two optional reports help automation:
+
+- `--run-report` writes `run-report.json` with the run status, paths and (for
+  multi-stamp) one entry per item; `--run-report-path <file>` changes the target.
+- `--trace-report` writes `trace-report.json` with every placeholder resolution;
+  `--trace-report-path <file>` changes the target.
+
+[source,bash]
+----
+java -jar cli/target/cli-<VERSION>.jar stamp -t template.docx -d data.json -o output.docx \
+  --run-report --trace-report
+----
+
+== Supported input formats
+
+- Files: `json`, `yaml`/`yml` (requires `jackson-dataformat-yaml`), `properties`, `csv`, `xlsx`, `xml`, `html`
+
+[NOTE]
+====
+A source build copies the full runtime, YAML parser included, into
+`cli/target/lib/`, so every format works out of the box. If you trim that
+folder or embed the CLI in your own application, add
+`jackson-dataformat-yaml` to get YAML support.
+====
+
+== Exit codes
+
+- 0: success
+- non-zero: validation or runtime failure (POSIX convention)
+
+== Troubleshooting
+
+- `UnsupportedClassVersionError`: `java` is older than 25. Check with
+  `java -version` and point `JAVA_HOME` at a JDK 25.
+- `Unknown options: '-d', ...` and a usage message: the `stamp` subcommand is
+  missing. Use `... stamp -t ... -d ... -o ...`.
+- “gatekeeper / unidentified developer” when opening a downloaded JAR or build
+  archive: source builds are never quarantined; for downloaded files, macOS may
+  attach `com.apple.quarantine`. Clear it with
+  `xattr -d com.apple.quarantine <file>` after checking the checksum.
+- “YAML support required”: add `jackson-dataformat-yaml` to the classpath, or
+  convert the YAML input to JSON.
+- “Unresolved placeholder …” during `--dry-run`: provide the missing data key
+  or adjust the template variable.
+
+== Uninstall / Cleanup
+
+- Delete the cloned repository; nothing is installed system-wide.
+- Remove the JDK with `brew uninstall --cask temurin` (if installed that way).
+
+== Next steps
+
+- Back to overview: link:index.html[CLI module site]
+- Windows users: xref:quickstart-windows.adoc[Quickstart (Windows)]
+- Linux users: xref:quickstart-linux.adoc[Quickstart (Linux)]
+- Explore the engine capabilities: link:../../engine/src/site/asciidoc/index.adoc[Engine docs]

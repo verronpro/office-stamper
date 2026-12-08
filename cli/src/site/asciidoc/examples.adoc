@@ -1,21 +1,23 @@
 = Examples
 
-Practical CLI invocations. The Windows-focused walkthrough lives in
-xref:quickstart-windows.adoc[Quickstart (Windows)]; these cover the cross-platform
+Practical CLI invocations. The platform walkthroughs live in
+xref:quickstart-windows.adoc[Quickstart (Windows)],
+xref:quickstart-macos.adoc[Quickstart (macOS)] and
+xref:quickstart-linux.adoc[Quickstart (Linux)]; these cover the cross-platform
 flags.
 
 == Basic stamp
 
 [source,bash]
 ----
-officestamper -d data.json -t template.docx -o output.docx
+officestamper stamp -d data.json -t template.docx -o output.docx
 ----
 
 == Validate without writing output (dry-run)
 
 [source,bash]
 ----
-officestamper -t template.docx -d data.json --dry-run
+officestamper stamp -t template.docx -d data.json --dry-run
 ----
 
 Unresolved placeholders cause a non-zero exit code and no file is produced.
@@ -24,7 +26,7 @@ Unresolved placeholders cause a non-zero exit code and no file is produced.
 
 [source,bash]
 ----
-officestamper -t report.docx -d ./data-dir -o ./out
+officestamper stamp -t report.docx -d ./data-dir -o ./out
 ----
 
 Each top-level data file or immediate subfolder becomes its own context.
@@ -33,7 +35,7 @@ Each top-level data file or immediate subfolder becomes its own context.
 
 [source,bash]
 ----
-officestamper -t template.docx -d data.json -o output.docx --log-format json
+officestamper stamp -t template.docx -d data.json -o output.docx --log-format json
 ----
 
 == Next steps

@@ -29,6 +29,11 @@ public class UtilsException
         super(message, t);
     }
 
+    /// Returns a supplier that creates a new UtilsException with the formatted detail message.
+    ///
+    /// @param message the detail message template
+    /// @param args    the arguments referenced by the format specifiers in the message template
+    /// @return a supplier of the exception
     public static Supplier<? extends RuntimeException> supply(String message, Object... args) {
         return () -> new UtilsException(message.formatted(args));
     }

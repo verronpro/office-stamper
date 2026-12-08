@@ -1,0 +1,41 @@
+name: API diff
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "engine/**"
+      - "utils/**"
+      - "pom.xml"
+      - ".github/workflows/api-diff.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  apidiff:
+    name: Engine API diff vs 3.9
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Temurin JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Generate API diff against 3.9 (japicmp)
+        run: mvn -B -ntp -pl engine -am -Papidiff package
+
+      - name: Upload API diff report
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-api-diff-3.9-to-4.0
+          path: engine/target/japicmp/
+          if-no-files-found: error

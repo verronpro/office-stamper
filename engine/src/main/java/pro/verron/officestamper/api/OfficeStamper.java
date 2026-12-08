@@ -1,19 +1,31 @@
 package pro.verron.officestamper.api;
 
-import org.docx4j.openpackaging.packages.OpcPackage;
+import java.util.Set;
 
-/// This is an interface that defines the contract for stamping templates with context and returning the result as a
-/// document.
+/// Contract for stamping a template document with a context and returning the
+/// resulting document. The exchanged documents are docx4j-free [OfficeDocument]
+/// adapters supplied by a provider module (e.g. docx4j 11 or 17); native access
+/// remains available through [OfficeDocument#unwrap(Class)].
 ///
-/// @param <T> The type of the template that can be stamped.
-/// @author Joseph Verron
-/// @since 1.6.4
-public interface OfficeStamper<T extends OpcPackage> {
+/// Implementations are discovered through [OfficeStampers]; [#formats()] lets
+/// callers ask which template formats a stamper supports before attempting to
+/// stamp.
+public interface OfficeStamper {
 
-    /// Stamps the given template with the given context and returns the resulting document.
+    /// The formats this stamper can stamp, expressed as lowercase file-format
+    /// keys (e.g. `"docx"`, `"pptx"`). Implementations should return an
+    /// immutable set; the default assumes the historical docx-only behaviour.
     ///
-    /// @param template The template to stamp.
-    /// @param context The context to use for stamping.
-    /// @return The resulting document after stamping.
-    T stamp(T template, Object context);
+    /// @return the set of supported format keys, never `null` or empty
+    default Set<String> formats() {
+        return Set.of("docx");
+    }
+
+    /// Stamps the given template with the given context and returns the
+    /// resulting document. The template is mutated in place and returned.
+    ///
+    /// @param template the template to stamp
+    /// @param context  the context to use for stamping
+    /// @return the resulting document after stamping
+    OfficeDocument stamp(OfficeDocument template, Object context);
 }

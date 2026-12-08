@@ -5,8 +5,8 @@ source, and stamp your first template.
 
 == Prerequisites
 
-* A JDK matching the project baseline: **Java 25** (Maven `release` is set to 25; the
-  runtime requires Java 17+).
+* A JDK matching the project baseline: **Java 25** (Maven `release` is set to 25;
+  the bytecode and therefore the runtime require Java 25).
 * **Apache Maven 3.9+** (or the project's Maven wrapper, if present).
 
 == Add the dependency
@@ -33,7 +33,7 @@ mvn install
 
 [source,bash]
 ----
-officestamper \
+officestamper stamp \
   -d data.json \
   -t template.docx \
   -o output.docx
@@ -44,6 +44,8 @@ This stamps `template.docx` using the data in `data.json` and writes `output.doc
 == Where to go next
 
 * xref:quickstart-windows.adoc[Quickstart (Windows)] — a 5-minute Windows walkthrough.
+* xref:quickstart-macos.adoc[Quickstart (macOS)] — a 5-minute macOS walkthrough.
+* xref:quickstart-linux.adoc[Quickstart (Linux)] — a 5-minute Linux walkthrough.
 * xref:features.adoc[Features] — supported data formats, diagnostics, and native packaging.
 * xref:examples.adoc[Examples] — dry-run, multi-stamp, and JSON logs.
 * xref:index.adoc[Overview] — the module README and links to the full documentation.

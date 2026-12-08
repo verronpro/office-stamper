@@ -3,15 +3,105 @@
 :os: https://github.com/verronpro/office-stamper
 :proj: https://github.com/verronpro/office-stamper/releases/tag
 
+== {proj}/v4.0[v4.0]
+
+=== Breaking changes
+
+* **Two-module split**: the engine no longer depends on docx4j at all. It keeps the `pro.verron.office-stamper:engine` coordinates but becomes docx4j-free; everything docx4j-coupled moved to new provider artifacts — `pro.verron.office-stamper:officestamper-docx4j11` (docx4j 11.5.14) and `pro.verron.office-stamper:officestamper-docx4j17` (docx4j 17.0.2), drop-in equivalents at the `OfficeStamper` level: swap the artifact to change the docx4j line. The providers bring their docx4j dependency transitively, so the manual `docx4j-core`/`docx4j-JAXB-ReferenceImpl` dependencies become unnecessary.
+* **Docx4j-free public API**: `OfficeStamper` and `StreamStamper` are no longer generic — they exchange docx4j-free `OfficeDocument` adapters (`OfficeStamper<T>` became `OfficeStamper`, stamping an existing `WordprocessingMLPackage` now wraps it once via `new DocxDocument(wmlPackage)`). Sixteen `pro.verron.officestamper.api` types were reshaped in place; `DocxPart` was removed in favour of `OfficePart`; `AnchoredComment`, `Content`, `Element`, `ElementFactory`, `OfficeDocument`, `RunProperties` and `Tag` are new. `ExceptionResolver` no longer receives the `OfficePart` and returns `Optional<String>`; `CommentProcessorFactory.create` takes the new comment-anchored `CommentProcessorContext` (with `ParagraphProcessorContext` for paragraph/row/table processors).
+* **Removed `forRemoval` API** (deprecated since 3.4): `EvaluationContextFactories` in both the `api` and `preset` packages. Replace `noopFactory()`/`permissiveFactory()`/`defaultFactory()`/`restrictedFactory()` with `setSpelSecurityMode(SecurityMode.PERMISSIVE)` or `.RESTRICTED`; the configuration factory accessors remain the supported extension point for a fully custom SpEL factory.
+* **Entry points**: the provider presets move to `DocxOfficeStampers.standard()`/`full()`/`minimal()`; the old `preset.OfficeStampers` factory is docx4j-free with changed signatures; the new `api.OfficeStampers.docxStamper()` discovers a registered provider through `ServiceLoader`. The runtime error for a missing provider names the artifact to add.
+* **`utils` is docx4j-free**: all docx4j-coupled helpers (`WmlFactory`, `OpenPackage`, `ImgUtils`, …) moved into the providers, and 26 deprecated extend-shims keep the pre-4.0 package locations (`utils.{wml,openpackaging,pml,sml}.*`, `experimental.ExperimentalStampers`, and the docx-coupled preset processors/visitors) compiling in `officestamper-docx4j11`.
+
+=== New Features
+
+* **docx4j 17 support**: the `officestamper-docx4j17` provider brings the docx4j 17.x stream (single `docx4j-generated-objects` artifact, `Child` moved to `org.jvnet.jaxb.lang`), previously impossible on the single-engine line.
+* **Makeshift raw-XML provider**: the new `pro.verron.office-stamper:officestamper-xml` module adapts docx archives over raw `org.w3c.dom` trees, without docx4j — the proof that the engine runs on any OOXML object model.
+* **Flavor-agnostic AsciiDoc rendering**: with `pro.verron.asciidoc:asciidoc-docx` 4.1.0 the `toAsciidoc`-style rendering machinery works with either provider; depend on `asciidoc-docx` with `officestamper-docx4j11` or `asciidoc-docx17` with `officestamper-docx4j17`.
+* **Format-aware provider discovery**: `OfficeStamper` gains a `formats()` capability query (default `"docx"`), and `api.OfficeStampers.stamper(String format)` selects the discovered provider matching the requested format key (`docxStamper()` is its `"docx"` shorthand). Selection fails loudly — naming the discovered providers and their formats — when the classpath has no provider, no provider for the requested format, or several providers claiming the same format (use an explicit factory in that case).
+* **pptx through the SPI**: the experimental PowerPoint stamper is registered as `PptxStamperProvider` in both provider modules next to `DocxStamperProvider`, so `OfficeStampers.stamper("pptx")` reaches it like any other discovered stamper; the format-detecting `openStamper()` now dispatches docx and pptx through that same discovery path (xlsx stays a direct instantiation).
+
+=== Documentation and Tooling
+
+* The documentation site gained a dedicated *Migrating from 3.8.x* guide in the compatibility matrix: dependency swap, entry-point moves, per-type API mapping, a before/after custom-processor porting example, and the `utils` upgrade trap.
+* A new CI workflow generates an API-diff report (japicmp) of the engine against 3.9, so the exact public-surface changes stay visible in the pull request.
+
+== {proj}/v3.9[v3.9]
+
+=== Improvements and Fixes
+
+* **Memory leak in image pooling** (issue #{os}/issues/808[#808]): every stamped document carrying images was pinned forever by the static pool in `OpenPackage` — the pool keyed packages strongly and never dropped entries, so the heap grew with every stamped document.
+The pool and its per-document maps are now fully weak: pooling and image deduplication behave exactly as before, but documents become collectable as soon as the caller drops them. A regression test pins the collection semantics.
+* **Portable Windows packaging restored**: the `windows-portable` and `windows-exe` profiles expect the CLI fat jar produced by the maven-assembly plugin, whose earlier removal made jpackage fail with "The configured main jar does not exist" — no portable EXE had been published since v3.4.
+The assembly plugin is declared again inside both profiles, and the portable-EXE release workflow can now be retried from a tag without re-publishing the release.
+
+=== Dependencies
+
+* **asciidoc**: Updated to v4.0.1, pulling in the comment-anchor stability fix (verronpro/asciidoc#29): `comment::` anchor coordinates no longer shift when `[section-properties]` blocks are emitted, keeping rendered expectations valid with geometry-visible diffs.
+
+=== Documentation and Testing
+
+* **Multi-section documents**: Tests now assert the section properties of stamped multi-section documents and show section geometry in the rendered expected documents.
+* Release notes for v3.6 and v3.7 were backfilled, redistributing misplaced entries to the right versions.
+
+== {proj}/v3.8[v3.8]
+
+=== Improvements and Fixes
+
+* **Shared Headers and Footers**: Fixed the `IndexOutOfBoundsException: Index: -1` thrown by the smart-tags postprocessor when a header or footer is shared by several sections (#805).
+A section without its own header/footer references inherits the previous section's ones, so the same part can back several sections; document visitors now process each header/footer part exactly once, wherever it is declared or inherited.
+* **Brace-balanced placeholders** (issue #{os}/issues/796[#796]): `PlaceholderHooker` no longer relies on a regex that forbade nested braces. It now scans for opening delimiters (`${`, `#{`, …) and balances braces, so SpEL inline lists (`${ {1, 2, 3} }`) and inline maps (`${ {'a': 1} }`) are valid placeholders. A placeholder whose opening brace is never balanced is captured verbatim and handed to the configured `ExceptionResolver` instead of being left behind as a stray `${`.
+* **Decorative shapes** (issue #{os}/issues/799[#799]): Fixed a `NullPointerException` when loading decorative `wps:wsp` shapes without a text box.
+
+=== Dependencies
+
+* **asciidoc**: Updated to v3.10, which adds a standalone `[section]` marker to end document sections, with Word-like per-section header and footer inheritance (available to template tooling and AsciiDoc preview integrations).
+
+=== Documentation and Testing
+
+* **Site Structure**: Added "Getting Started", "Features" and "Examples" pages to the documentation site, and simplified the contributing guide.
+* **Test Tooling**: Tests now render templates and stamped documents in AsciiDoc format for human-readable diffs; a new `HeaderInheritanceTest` covers placeholders in headers inherited by a second section.
+
+=== Packaging
+
+* **Portable Windows EXE**: Added a `windows-portable` profile that builds a self-contained `officestamper.exe` (fat jar wrapped in a 7-Zip self-extracting archive), alongside the existing `windows-exe` installer profile.
+
+== {proj}/v3.7[v3.7]
+
+=== New Features
+
+* **CLI Rework**: The command-line interface was extracted into single-purpose classes — `Contextualizer` (parses JSON/YAML/properties/CSV/XLSX/XML/HTML into a SpEL context), an `Emitter` interface with `JsonEmitter` and `LogEmitter` implementations, a `TemplateKind` enum, and the `RunResult` and `Item` records.
+* **CLI Watch Mode**: Added a `--watch` flag to the CLI for automatic re-stamping on file changes.
+* **Multi-tab Excel Context**: The CLI can now load Excel files with multiple tabs and treat them as independent or joined tables (`--excel-merge-strategy MAP|JOIN`, `--excel-join-key`).
+
+=== Refactorings
+
+* Simplified `StandardParagraph` and `WmlUtils`; centralised template-type detection and reporting in the CLI.
+
+=== Dependencies
+
+* Updated `org.panteleyev:jpackage-maven-plugin` to v1.8.0.
+* Updated `org.junit.jupiter:junit-jupiter` to v6.1.1.
+
+== {proj}/v3.6[v3.6]
+
+=== Build and Tooling
+
+* **Java**: Build and Maven tooling aligned on JDK 25 (`maven.compiler.source/target/release` set to 25).
+* **Maven**: Restructured the POMs and updated the Maven site plugin.
+* **maven-skin**: Updated to v1.0.12.
+
+=== Tests
+
+* Consolidated the test scaffolding around a shared `OfficeStamperTestBase`.
+
 == {proj}/v3.5[v3.5]
 
 === New Features
 
 * **AlternateContent Support**: The engine now correctly handles `AlternateContent` elements, ensuring that placeholders and comments within these blocks are processed.
 * **PowerPoint Image Stamping**: `PowerpointStamper` now supports filling shapes with images when a placeholder resolves to an `Image` object.
-* **CLI Watch Mode**: Added a `--watch` flag to the CLI for automatic re-stamping on file changes.
 * **Traceability Reporting**: Introduced `TraceabilityReporter` and CLI options to generate detailed JSON and HTML reports of placeholder resolutions.
-* **Multi-tab Excel Context**: The CLI can now load Excel files with multiple tabs and treat them as independent or joined tables.
 * **AsciiDoc Previews**: Integrated with `pro.verron.asciidoc` to provide previews of AsciiDoc content as images (SVG/PNG) within documents.
 
 === Improvements and Fixes
@@ -19,7 +109,6 @@
 * **Documentation**: Rearranged documentation for better Maven site and GitHub visibility.
 * **CI/CD**: Fixed the GitHub release workflow.
 * **Modularization**: Extracted `imageio` and `asciidoc` modules into separate repositories.
-* **Placeholder tokenizer rewrite** (issue #{os}/issues/796[#796]): `PlaceholderHooker` no longer relies on a regex that forbade nested braces. It now scans for opening delimiters (`${`, `#{`, …) and balances braces, so SpEL inline lists (`${ {1, 2, 3} }`) and inline maps (`${ {'a': 1} }`) are valid placeholders. A placeholder whose opening brace is never balanced is captured verbatim and handed to the configured `ExceptionResolver` instead of being left behind as a stray `${`.
 
 == {proj}/v3.4[v3.4]
 

@@ -7,7 +7,7 @@
     <name>Office-stamper</name>
     <groupId>pro.verron</groupId>
     <artifactId>office-stamper</artifactId>
-    <version>3.8-SNAPSHOT</version>
+    <version>4.1-SNAPSHOT</version>
     <description>
         Office-stamper is a Java library for stamping DOCX templates with data.
         It allows you to create professional documents by merging data with
@@ -23,11 +23,17 @@
         <module>excel-context</module>
         <module>cli</module>
         <module>utils</module>
+        <module>officestamper-test-sources</module>
+        <module>officestamper-docx4j-sources</module>
+        <module>officestamper-docx4j11</module>
+        <module>officestamper-docx4j17</module>
+        <module>officestamper-xml</module>
     </modules>
 
     <properties>
         <docx4j.version>11.5.14</docx4j.version>
-        <asciidoc.version>3.9</asciidoc.version>
+        <docx4j17.version>17.0.2</docx4j17.version>
+        <asciidoc.version>4.1.0</asciidoc.version>
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.report.outputEncoding>UTF-8</project.report.outputEncoding>
@@ -119,6 +125,16 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.15.0</version>
+                    <configuration>
+                        <!-- The module descriptors carry qualified exports to the
+                             provider modules and their test modules, which are compiled
+                             after (or only at test time) and therefore cannot be on the
+                             compile-time module graph; javac warns "module not found"
+                             for each export target under the [module] lint category. -->
+                        <compilerArgs>
+                            <arg>-Xlint:-module</arg>
+                        </compilerArgs>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -131,6 +147,13 @@
                     <version>3.12.0</version>
                     <configuration>
                         <stylesheetfile>${project.build.directory}/unpacked-css/css/javadoc.css</stylesheetfile>
+                        <!-- The module descriptors carry qualified exports to the provider
+                             modules and their test modules, which are not on the javadoc
+                             module path; documenting the classes without the descriptors
+                             keeps the same API docs without "module not found" warnings. -->
+                        <sourceFileExcludes>
+                            <sourceFileExclude>**/module-info.java</sourceFileExclude>
+                        </sourceFileExcludes>
                     </configuration>
                     <executions>
                         <execution>
@@ -257,6 +280,16 @@
             </dependency>
             <dependency>
                 <groupId>pro.verron.office-stamper</groupId>
+                <artifactId>officestamper-docx4j11</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>pro.verron.office-stamper</groupId>
+                <artifactId>officestamper-docx4j17</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>pro.verron.office-stamper</groupId>
                 <artifactId>cli</artifactId>
                 <version>${project.version}</version>
             </dependency>
@@ -278,6 +311,11 @@
             <dependency>
                 <groupId>pro.verron.asciidoc</groupId>
                 <artifactId>asciidoc-docx</artifactId>
+                <version>${asciidoc.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>pro.verron.asciidoc</groupId>
+                <artifactId>asciidoc-docx17</artifactId>
                 <version>${asciidoc.version}</version>
             </dependency>
             <dependency>
@@ -403,11 +441,25 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <!-- Mirror the build-phase javadoc configuration: the module
+                         descriptors carry qualified exports to the provider test
+                         modules, which are not on the site-generation module path,
+                         and the test module descriptors themselves cannot be
+                         resolved by the test-javadoc run ("module not found"). -->
+                    <sourceFileExcludes>
+                        <sourceFileExclude>**/module-info.java</sourceFileExclude>
+                    </sourceFileExcludes>
+                </configuration>
                 <reportSets>
                     <reportSet>
                         <reports>
+                            <!-- javadoc only: the test-javadoc report cannot document
+                                 the provider test sources, which compile under test
+                                 module descriptors that are not on the site-generation
+                                 module path ("module not found"), and nothing in the
+                                 site links to testapidocs. -->
                             <report>javadoc</report>
-                            <report>test-javadoc</report>
                         </reports>
                     </reportSet>
                 </reportSets>

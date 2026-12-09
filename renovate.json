@@ -2,5 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["maven"],
+      "matchPackagePatterns": ["^org\\.docx4j:", "^docx4j\\.version$"],
+      "matchCurrentVersion": "/^11\\./",
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
   ]
 }

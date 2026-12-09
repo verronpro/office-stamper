@@ -9,6 +9,10 @@
 
 * The weak-pool regression test shared by both docx providers now clears the static pool before each case, removing a GC-timing race that could fail CI when a previous test's pooled document was expunged after the baseline was measured.
 
+=== Documentation and Tooling
+
+* The obsolete 16-version docx4j 11.x compatibility sweep has been retired. With the provider split, normal CI already builds and tests both supported lines — `officestamper-docx4j11` at 11.5.14 and `officestamper-docx4j17` at 17.0.2 — on Ubuntu and Windows. `docx4j.version` is the 11.x pin; docx4j 17 updates belong to `docx4j17.version`.
+
 == {proj}/v4.0[v4.0]
 
 === Breaking changes

@@ -31,8 +31,8 @@ Newer JDKs in the same major line usually work, but when the bytecode target is 
 
 Notes:
 
-* The root POM currently targets Java 25 and Docx4J 11.5.14, which applies to Office‑stamper 4.0.x at the time of writing.
-* We routinely test across several Docx4J 11.5.x versions; see link:release-notes.html[Release Notes] for the exact matrix per release.
+* The root POM currently targets Java 25. In the 4.0 line `docx4j.version` pins the 11.x provider at Docx4J 11.5.14, and `docx4j17.version` pins the 17.x provider at 17.0.2.
+* CI builds and tests both provider lines on Ubuntu and Windows. The old 11.4.9–11.5.13 compatibility sweep belonged to the pre-split 3.x line and has been retired; see link:release-notes.html[Release Notes] for the exact versions tested by each release.
 
 == The two-module split (4.0)
 

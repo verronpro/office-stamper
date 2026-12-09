@@ -1,0 +1,41 @@
+name: SonarCloud Main Gate
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonar-main-gate:
+    name: sonar-main-gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Require the SonarCloud main-branch gate to be OK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          project="pro.verron.docx-stamper"
+          main_branch=$(curl -fsS "https://sonarcloud.io/api/project_branches/list?project=${project}" \
+            | jq -r '.branches[] | select(.isMain == true) | .name' \
+            | head -n 1)
+
+          if [ -z "${main_branch}" ] || [ "${main_branch}" = "null" ]; then
+            echo "::error::Could not determine the SonarCloud main branch"
+            exit 1
+          fi
+
+          gate=$(curl -fsS "https://sonarcloud.io/api/qualitygates/project_status?projectKey=${project}&branch=${main_branch}" \
+            | jq -r '.projectStatus.status')
+
+          echo "SonarCloud main branch: ${main_branch}"
+          echo "SonarCloud main quality gate: ${gate}"
+
+          if [ "${gate}" != "OK" ]; then
+            echo "::error::SonarCloud main quality gate is ${gate}; fix main before merging."
+            exit 1
+          fi

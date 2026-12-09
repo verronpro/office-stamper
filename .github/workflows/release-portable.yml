@@ -91,7 +91,7 @@ jobs:
 
       - name: Fallback - save EXE as workflow artifact
         if: steps.upload.outputs.fallback == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: officestamper-portable-exe
           path: cli/target/portable/officestamper-portable-*.exe

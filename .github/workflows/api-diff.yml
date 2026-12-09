@@ -34,7 +34,7 @@ jobs:
         run: mvn -B -ntp -pl engine -am -Papidiff package
 
       - name: Upload API diff report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: engine-api-diff-3.9-to-4.0
           path: engine/target/japicmp/

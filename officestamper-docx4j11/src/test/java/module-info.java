@@ -6,7 +6,6 @@
 module pro.verron.officestamper.docx4j11.test {
     requires pro.verron.officestamper;
     requires pro.verron.officestamper.docx4j11;
-    requires org.objectweb.asm;
     uses javax.imageio.spi.ImageReaderSpi;
 
     requires org.junit.jupiter.api;

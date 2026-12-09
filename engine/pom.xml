@@ -103,7 +103,7 @@
             </reporting>
         </profile>
         <profile>
-            <!-- API-diff of the 4.0 engine against the last 3.x release.
+            <!-- API-diff of the 4.1 engine against the last 4.x release.
                  Run: mvn -pl engine -am -Papidiff package
                  Report: engine/target/site/japicmp.html -->
             <id>apidiff</id>
@@ -118,7 +118,7 @@
                                 <dependency>
                                     <groupId>pro.verron.office-stamper</groupId>
                                     <artifactId>engine</artifactId>
-                                    <version>3.9</version>
+                                    <version>4.0</version>
                                 </dependency>
                             </oldVersions>
                             <parameter>

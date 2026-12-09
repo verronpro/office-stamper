@@ -118,7 +118,7 @@
                                 <dependency>
                                     <groupId>pro.verron.office-stamper</groupId>
                                     <artifactId>engine</artifactId>
-                                    <version>3.9</version>
+                                    <version>4.0</version>
                                 </dependency>
                             </oldVersions>
                             <parameter>

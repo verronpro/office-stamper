@@ -203,6 +203,7 @@ public class Stamp implements Runnable {
                 if (!key.reset()) break;
             }
         } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
             throw new RuntimeException(e);
         } catch (Exception e) {
             var errorMessage = String.valueOf(e.getMessage());

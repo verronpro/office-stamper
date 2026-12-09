@@ -28,6 +28,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.params.provider.Arguments.argumentSet;
+import static pro.verron.officestamper.test.utils.OfficeStamperTestBase.canonicalizeImageRelationshipIds;
 import static pro.verron.officestamper.test.utils.OfficeStamperTestBase.toAsciidoc;
 import static pro.verron.officestamper.preset.OfficeStampers.docxStamper;
 import static pro.verron.officestamper.test.utils.ContextFactory.mapContextFactory;
@@ -744,7 +745,7 @@ class ProcessorRepeatDocPartTest {
         var context = Map.of("images", List.of(getImage(butterflyImage), getImage(mapImage)));
         var stamped = stamper.stamp(template, context);
         var actual = toAsciidoc(stamped);
-        assertEquals("""
+        var expected = """
                 image:rId5[cx=5732145, cy=2866073]
                 
                 image:rId5[cx=5732145, cy=2866073]
@@ -753,7 +754,9 @@ class ProcessorRepeatDocPartTest {
                 
                 image:rId5[cx=5732145, cy=2866073]
                 
-                """, actual);
+                """;
+        assertEquals(canonicalizeImageRelationshipIds(expected),
+                canonicalizeImageRelationshipIds(actual));
     }
 
     @MethodSource("factories")

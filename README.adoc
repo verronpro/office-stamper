@@ -8,7 +8,6 @@
 = Office-stamper
 
 image:{wrkf}/integrate-os.yml/badge.svg[Build Status, link={wrkf}/integrate-os.yml]
-image:{wrkf}/integrate-docx4j.yml/badge.svg[Build Status, link={wrkf}/integrate-docx4j.yml]
 image:{wrkf}/qodana.yml/badge.svg[Build Status, link={wrkf}/qodana.yml]
 image:{wrkf}/pages.yml/badge.svg[Build Status, link={wrkf}/pages.yml]
 

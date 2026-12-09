@@ -2,6 +2,7 @@ package pro.verron.officestamper.docx4j17.test;
 
 import org.docx4j.openpackaging.packages.OpcPackage;
 import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import pro.verron.officestamper.docx.openpackaging.OpenPackage;
@@ -16,12 +17,25 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 class OpenPackageTest {
 
-    private static int poolSize() throws ReflectiveOperationException {
+    private static Map<OpcPackage, Map<?, ?>> pool() throws ReflectiveOperationException {
         Field field = OpenPackage.class.getDeclaredField("pool");
         field.setAccessible(true);
         @SuppressWarnings("unchecked")
         Map<OpcPackage, Map<?, ?>> pool = (Map<OpcPackage, Map<?, ?>>) field.get(null);
-        return pool.size();
+        return pool;
+    }
+
+    private static int poolSize() throws ReflectiveOperationException {
+        return pool().size();
+    }
+
+    @BeforeEach
+    void startWithAnEmptyPool() throws ReflectiveOperationException {
+        // The pool is static. A previous test's document can still be listed
+        // in it while its WeakHashMap entry awaits asynchronous expunging, so
+        // a measured baseline would depend on GC timing. Start from a known
+        // empty pool instead.
+        pool().clear();
     }
 
     private static void awaitCollection(WeakReference<?> reference,

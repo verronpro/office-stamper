@@ -3,6 +3,12 @@
 :os: https://github.com/verronpro/office-stamper
 :proj: https://github.com/verronpro/office-stamper/releases/tag
 
+== {proj}/v4.1[v4.1]
+
+=== Improvements and Fixes
+
+* The weak-pool regression test shared by both docx providers now clears the static pool before each case, removing a GC-timing race that could fail CI when a previous test's pooled document was expunged after the baseline was measured.
+
 == {proj}/v4.0[v4.0]
 
 === Breaking changes

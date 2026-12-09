@@ -1,7 +1,6 @@
 package pro.verron.officestamper.docx.wml;
 
 import jakarta.xml.bind.JAXBElement;
-import org.docx4j.TraversalUtil;
 import org.docx4j.finders.CommentFinder;
 import org.docx4j.mce.AlternateContent;
 import org.docx4j.model.structure.HeaderFooterPolicy;
@@ -21,6 +20,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import pro.verron.officestamper.docx.JaxbCompat;
+import pro.verron.officestamper.docx.TraversalCompat;
 import pro.verron.officestamper.utils.UtilsException;
 import pro.verron.officestamper.docx.openpackaging.OpenpackagingFactory;
 
@@ -84,7 +84,7 @@ public class WmlUtils {
     /// @return a list of comment-related elements extracted from the document
     public static List<Object> extractCommentElements(WordprocessingMLPackage document) {
         var commentFinder = new CommentFinder();
-        TraversalUtil.visit(document, true, commentFinder);
+        TraversalCompat.visit(document, true, commentFinder);
         return new ArrayList<>(commentFinder.getCommentElements());
     }
 
@@ -545,13 +545,13 @@ public class WmlUtils {
     /// part of the document
     public static void visitDocument(WordprocessingMLPackage document, TraversalUtilVisitor<?> visitor) {
         var mainDocumentPart = document.getMainDocumentPart();
-        TraversalUtil.visit(mainDocumentPart, visitor);
+        TraversalCompat.visit(mainDocumentPart, visitor);
         // A section without its own header/footer references inherits the previous section's ones,
         // so HeaderFooterPolicy can return the same part for several sections: visit each part only once.
         Set<Object> visitedParts = Collections.newSetFromMap(new IdentityHashMap<>());
         WmlUtils.streamHeaderFooterPart(document)
                 .filter(visitedParts::add)
-                .forEach(f -> TraversalUtil.visit(f, visitor));
+                .forEach(f -> TraversalCompat.visit(f, visitor));
         WmlUtils.visitPartIfExists(visitor, mainDocumentPart.getFootnotesPart());
         WmlUtils.visitPartIfExists(visitor, mainDocumentPart.getEndNotesPart());
     }
@@ -565,7 +565,7 @@ public class WmlUtils {
     }
 
     private static void visitPartIfExists(TraversalUtilVisitor<?> visitor, @Nullable JaxbXmlPart<?> part) {
-        ofNullable(part).map(WmlUtils::extractContent).ifPresent(c -> TraversalUtil.visit(c, visitor));
+        ofNullable(part).map(WmlUtils::extractContent).ifPresent(c -> TraversalCompat.visit(c, visitor));
     }
 
     private static Stream<JaxbXmlPart<?>> extractHeaderFooterParts(HeaderFooterPolicy hfp) {

@@ -2,12 +2,12 @@ package pro.verron.officestamper.docx.preset;
 
 import pro.verron.officestamper.api.OfficeStamperException;
 
-import org.docx4j.TraversalUtil;
 import org.docx4j.finders.CommentFinder;
 import org.docx4j.openpackaging.exceptions.Docx4JException;
 import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
 import pro.verron.officestamper.api.OfficeDocument;
 import pro.verron.officestamper.api.PostProcessor;
+import pro.verron.officestamper.docx.TraversalCompat;
 import org.docx4j.wml.Comments;
 import org.docx4j.wml.ContentAccessor;
 
@@ -36,7 +36,7 @@ public class CommentRemover
     public void process(OfficeDocument document) {
         var pkg = document.unwrap(WordprocessingMLPackage.class);
         var visitor = new CommentFinder();
-        TraversalUtil.visit(pkg.getMainDocumentPart(), visitor);
+        TraversalCompat.visit(pkg.getMainDocumentPart(), visitor);
 
         // Replaces tags with their content in parent
         for (var commentElement : visitor.getCommentElements()) {

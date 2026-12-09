@@ -1,6 +1,5 @@
 package pro.verron.officestamper.docx;
 
-import org.docx4j.TraversalUtil;
 import org.docx4j.finders.CommentFinder;
 import org.docx4j.openpackaging.parts.JaxbXmlPart;
 import org.docx4j.wml.Comments;
@@ -39,7 +38,7 @@ public final class DocxPart implements OfficePart {
     public List<Comment> comments() {
         var finder = new CommentFinder();
         try {
-            new TraversalUtil(part.getContents(), finder);
+            TraversalCompat.visit(part.getContents(), finder);
         } catch (Exception _) {
             return List.of();
         }

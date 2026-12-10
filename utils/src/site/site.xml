@@ -6,8 +6,9 @@
     <skin>
         <groupId>pro.verron</groupId>
         <artifactId>maven-skin</artifactId>
-        <version>1.0.15</version>
+        <version>1.0.16</version>
     </skin>
+
     <body>
         <links>
             <item name="Blog" href="https://verron.pro/"/>
@@ -31,6 +32,17 @@
     </body>
 
     <custom>
+        <social>
+            <twitterSite>@j_verron</twitterSite>
+        </social>
+        <ecosystem>
+            <title>Ecosystem</title>
+            <link href="https://office-stamper.verron.pro" label="Office-stamper"/>
+            <link href="https://asciidoc.verron.pro" label="AsciiDoc Tools"/>
+            <link href="https://imageio.verron.pro" label="ImageIO Tools"/>
+            <link href="https://maven-skin.verron.pro" label="Maven Skin"/>
+            <link href="https://verron.pro/projects.html" label="All projects"/>
+        </ecosystem>
         <logo>images/logo.png</logo>
     </custom>
 

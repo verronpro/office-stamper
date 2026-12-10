@@ -16,7 +16,6 @@ import pro.verron.officestamper.docx.wml.WmlUtils;
 import java.math.BigInteger;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 import static java.util.Collections.emptyList;

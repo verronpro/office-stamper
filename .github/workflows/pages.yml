@@ -39,3 +39,12 @@ jobs:
           path: 'target/staging'
 
       - uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    uses: verronpro/maven-skin/.github/workflows/indexnow.yml@main
+    with:
+      host: office-stamper.verron.pro
+      key: fbddbdb8ca4c47a73191a324b9de0b1c
+      sitemap: https://office-stamper.verron.pro/sitemap.xml

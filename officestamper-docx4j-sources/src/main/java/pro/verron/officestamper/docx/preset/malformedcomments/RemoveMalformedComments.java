@@ -2,7 +2,6 @@ package pro.verron.officestamper.docx.preset.malformedcomments;
 
 import pro.verron.officestamper.api.OfficeStamperException;
 
-import org.docx4j.TraversalUtil;
 import org.docx4j.openpackaging.exceptions.Docx4JException;
 import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
 import org.docx4j.openpackaging.parts.WordprocessingML.CommentsPart;
@@ -11,12 +10,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import pro.verron.officestamper.api.OfficeDocument;
 import pro.verron.officestamper.api.PreProcessor;
+import pro.verron.officestamper.docx.TraversalCompat;
 import pro.verron.officestamper.docx.wml.WmlUtils;
 
 import java.math.BigInteger;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 import static java.util.Collections.emptyList;
@@ -105,7 +104,9 @@ public class RemoveMalformedComments
         var crVisitor = new CommentReferenceRemoverVisitor(malformedCommentIds);
         var crsVisitor = new CommentRangeStartRemoverVisitor(malformedCommentIds);
         var creVisitor = new CommentRangeEndRemoverVisitor(malformedCommentIds);
-        TraversalUtil.visit(pkg, true, List.of(crVisitor, crsVisitor, creVisitor));
+        TraversalCompat.visit(pkg, true, crVisitor);
+        TraversalCompat.visit(pkg, true, crsVisitor);
+        TraversalCompat.visit(pkg, true, creVisitor);
         crVisitor.run();
         crsVisitor.run();
         creVisitor.run();

@@ -13,6 +13,9 @@ import pro.verron.officestamper.api.OfficeStamperException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -23,6 +26,7 @@ import static pro.verron.officestamper.test.utils.ContextFactory.objectContextFa
 
 public class OfficeStamperTestBase {
     private static final Logger log = LoggerFactory.getLogger(OfficeStamperTestBase.class);
+    private static final Pattern IMAGE_RELATIONSHIP_ID = Pattern.compile("image:rId\\d+");
 
     /// Renders the stamped document without section-layout noise: asciidoc
     /// 4.0.0 emits a `[section-properties]` block per section by default, and
@@ -45,6 +49,25 @@ public class OfficeStamperTestBase {
     /// Renders a docx4j-free [OfficeDocument] with control over comment emission.
     public static String toAsciidoc(OfficeDocument doc, boolean skipComments) {
         return toAsciidoc(doc.unwrap(WordprocessingMLPackage.class), skipComments);
+    }
+
+    /// Canonicalizes image relationship ids by first appearance so assertions do
+    /// not depend on the raw `rId` numbers a given docx4j flavor allocates.
+    public static String canonicalizeImageRelationshipIds(String asciidoc) {
+        var canonicalIds = new HashMap<String, String>();
+        var matcher = IMAGE_RELATIONSHIP_ID.matcher(asciidoc);
+        var result = new StringBuffer();
+        while (matcher.find()) {
+            var id = matcher.group();
+            var canonical = canonicalIds.get(id);
+            if (canonical == null) {
+                canonical = "image:rId" + (canonicalIds.size() + 1);
+                canonicalIds.put(id, canonical);
+            }
+            matcher.appendReplacement(result, Matcher.quoteReplacement(canonical));
+        }
+        matcher.appendTail(result);
+        return result.toString();
     }
 
     protected static Stream<ContextFactory> factories() {

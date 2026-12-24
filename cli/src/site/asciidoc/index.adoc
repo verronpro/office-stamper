@@ -1,1 +1,29 @@
-include::../../../README.adoc[]
+= Office-stamper CLI
+
+Office-stamper CLI stamps DOCX and PowerPoint templates from JSON, CSV, properties,
+XML/HTML, or XLSX data — no Java code required.
+
+xref:getting-started.adoc[Get started] xref:examples.adoc[Examples]
+
+`pro.verron.office-stamper:cli` · MIT License · link:../index.html[All modules]
+
+== What it does
+
+* **One command, many data formats.** Read JSON, CSV, Java properties, XML/HTML, or XLSX
+  as template data.
+* **Word and PowerPoint templates.** Stamp `.docx` and `.pptx` files with the same engine
+  that powers the library.
+* **Build-safe by default.** Validate templates with `--dry-run` and emit structured JSON
+  logs for CI pipelines.
+* **Shareable binaries.** Package a native Windows EXE installer or a portable single-file
+  executable with Maven profiles.
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the CLI, build from source, and stamp
+  your first document.
+* xref:quickstart-windows.adoc[Quickstart (Windows)] /
+  xref:quickstart-macos.adoc[Quickstart (macOS)] /
+  xref:quickstart-linux.adoc[Quickstart (Linux)] — five-minute platform walkthroughs.
+* xref:features.adoc[Features] — data formats, diagnostics, and native packaging.
+* xref:examples.adoc[Examples] — dry-run, directory stamping, and JSON logs.

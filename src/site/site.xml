@@ -6,7 +6,7 @@
     <skin>
         <groupId>pro.verron</groupId>
         <artifactId>maven-skin</artifactId>
-        <version>1.0.16</version>
+        <version>1.0.17</version>
     </skin>
 
 
@@ -22,6 +22,7 @@
             <item name="Getting Started" href="getting-started.html"/>
             <item name="Features" href="features.html"/>
             <item name="Examples" href="examples.html"/>
+            <item name="About" href="about.html"/>
         </menu>
         <menu ref="modules"/>
         <menu name="Project Info">

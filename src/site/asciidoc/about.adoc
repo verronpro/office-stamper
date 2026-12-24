@@ -1,0 +1,48 @@
+= About Office-stamper
+
+== Modules
+
+The repository is structured into several modules:
+
+* xref:engine/index.adoc[Engine] — core templating engine and public API
+* xref:utils/index.adoc[Utils] — low-level utilities
+* xref:cli/index.adoc[CLI] — command line interface
+
+Related project: link:https://asciidoc.verron.pro[AsciiDoc Tools] — AsciiDoc to DOCX
+integration.
+
+== What's new
+
+* link:engine/release-notes.html[Release notes] — detailed changelog for each version.
+* link:engine/compatibility.html#migrating_from_3_8_x[Migrating from 3.8.x] — migration
+  guide for the 4.0 two-module split.
+
+== Sample code
+
+Check the source code for tests showing how to use the features. Run them with
+`mvn test`. Template `.docx` files used in tests are located in the
+link:https://github.com/verronpro/office-stamper/tree/main/test/sources[sources
+subfolder].
+
+== Who uses this?
+
+Office-stamper is used in production for document automation in the energy sector in
+France and China, where strict schema compliance and security constraints are
+non-negotiable. If your team uses office-stamper, feel free to open an issue or pull
+request to add yourself to this list.
+
+== Author
+
+Office-stamper is crafted and maintained by
+link:https://verron.pro/about.html[Joseph Verron]. Follow the stories behind the code
+on the link:https://verron.pro[blog].
+
+== Contributing
+
+Contributions are welcome! See the
+link:https://office-stamper.verron.pro/engine/contributing.html[Contributing Guide] for
+details on how to contribute.
+
+== License
+
+Office-stamper is released under the MIT License.

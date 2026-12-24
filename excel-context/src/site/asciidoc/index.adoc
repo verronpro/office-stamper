@@ -1,1 +1,23 @@
-include::../../../README.adoc[]
+= Office-stamper Excel Context
+
+Use Excel workbooks as Office-stamper data sources: each sheet and row becomes a
+SpEL-accessible context for your DOCX templates.
+
+xref:getting-started.adoc[Get started] xref:examples.adoc[Examples]
+
+`pro.verron.office-stamper:excel-context` · MIT License · link:../index.html[All modules]
+
+== What it does
+
+* **Spreadsheet-native data.** Manage template data in `.xlsx` files instead of
+  hand-written JSON or Java beans.
+* **Flexible mapping.** Sheets and rows map to structures compatible with SpEL
+  expressions.
+* **Simple API.** Load a workbook and pass the resulting context to the engine as usual.
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the dependency, build from source,
+  and load your first workbook.
+* xref:features.adoc[Features] — Excel integration, flexible mapping, and API overview.
+* xref:examples.adoc[Examples] — combine an Excel context with the stamping engine.

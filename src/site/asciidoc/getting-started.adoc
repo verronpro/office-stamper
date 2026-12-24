@@ -11,26 +11,20 @@ stamp your first DOCX template.
 
 == Add the dependency
 
+Since 4.0 the engine is decoupled from Docx4J: add the provider that matches the
+Docx4J line used by your project.
+
 [source,xml]
 ----
 <dependency>
     <groupId>pro.verron.office-stamper</groupId>
-    <artifactId>engine</artifactId>
-    <version>3.5</version>
-</dependency>
-
-<!-- You also need a Docx4J dependency -->
-<dependency>
-    <groupId>org.docx4j</groupId>
-    <artifactId>docx4j-core</artifactId>
-    <version>11.5.13</version>
-</dependency>
-<dependency>
-    <groupId>org.docx4j</groupId>
-    <artifactId>docx4j-JAXB-ReferenceImpl</artifactId>
-    <version>11.5.13</version>
+    <artifactId>officestamper-docx4j11</artifactId>
+    <version>4.0</version>
 </dependency>
 ----
+
+The provider brings the stamping engine and the matching Docx4J release transitively.
+For Docx4J 17.x, use `officestamper-docx4j17` with the same group and version.
 
 == Build from source
 

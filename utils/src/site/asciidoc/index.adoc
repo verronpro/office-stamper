@@ -1,1 +1,24 @@
-include::../../../README.adoc[]
+= Office-stamper Utils
+
+Low-level helpers shared by the Office-stamper engine and tools: WordprocessingML
+factories, slicing iterators, functional helpers, and byte utilities.
+
+xref:getting-started.adoc[Get started] xref:features.adoc[Features]
+
+`pro.verron.office-stamper:utils` · MIT License · link:../index.html[All modules]
+
+== What it does
+
+* **WML helpers.** Build and query runs, paragraphs, and tables without Docx4J
+  boilerplate.
+* **Iterator utilities.** Reusable segment traversal such as `SlicingIterator`.
+* **Functional and byte helpers.** Shared low-level types used across the codebase.
+
+`utils` is an internal module whose primary consumer is the engine; most applications
+should depend on a provider artifact instead.
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the dependency and build from source.
+* xref:features.adoc[Features] — the four utility families at a glance.
+* xref:examples.adoc[Examples] — how the engine uses these utilities in practice.

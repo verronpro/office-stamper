@@ -1,0 +1,62 @@
+name: Test release (Central Snapshots)
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: snapshot-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: 25
+          distribution: 'temurin'
+          cache: 'maven'
+          server-id: central
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_SECRET_KEY }}
+
+      - name: Preset gpg-agent passphrase
+        env:
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SECRET_PASS }}
+        run: |
+          echo "snapshot-signing-probe" > "$RUNNER_TEMP/probe.txt"
+          FPR=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
+          printf '%s\n' "$MAVEN_GPG_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$FPR" --detach-sign -o "$RUNNER_TEMP/probe.sig" "$RUNNER_TEMP/probe.txt"
+
+      # -SNAPSHOT versions go to the Central Portal snapshot overlay repository,
+      # not the Publisher Portal deployment API: no validation, no deployment,
+      # and no monthly release-count / file-count / release-size quota usage.
+      - name: Deploy SNAPSHOT to Central Portal snapshots
+        run: mvn -B -ntp deploy -P gpg,!mut -DcentralSnapshotsUrl=https://central.sonatype.com/repository/maven-snapshots/
+        env:
+          MAVEN_USERNAME: ${{ secrets.OSS_SONATYPE_NAME }}
+          MAVEN_PASSWORD: ${{ secrets.OSS_SONATYPE_PASS }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SECRET_PASS }}
+
+      - name: Verify snapshot is resolvable
+        run: |
+          GROUP=$(mvn -q -N -DforceStdout help:evaluate -Dexpression=project.groupId)
+          ARTIFACT=$(mvn -q -N -DforceStdout help:evaluate -Dexpression=project.artifactId)
+          VERSION=$(mvn -q -N -DforceStdout help:evaluate -Dexpression=project.version)
+          case "$VERSION" in
+            *-SNAPSHOT) ;;
+            *) echo "Refusing non-SNAPSHOT version: $VERSION"; exit 1 ;;
+          esac
+          URL="https://central.sonatype.com/repository/maven-snapshots/${GROUP//.//}/${ARTIFACT}/${VERSION}/maven-metadata.xml"
+          echo "Checking $URL"
+          curl -fsS "$URL" | tee "$RUNNER_TEMP/snapshot-metadata.xml"
+          grep -q '<timestamp>' "$RUNNER_TEMP/snapshot-metadata.xml"

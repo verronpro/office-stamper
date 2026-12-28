@@ -3,6 +3,7 @@
 :main: {ghos}/blob/main
 :wrkf: {ghos}//actions/workflows
 :docs: https://office-stamper.verron.pro
+:asciidoc: https://asciidoc.verron.pro
 :blog: https://verron.pro
 
 = Office-stamper
@@ -126,8 +127,11 @@ This repository is structured into several modules:
 
 * {docs}/engine[Engine] – core templating engine and public API
 * {docs}/utils[Utils] – low-level utilities
-* {docs}/asciidoc[AsciiDoc] – AsciiDoc to DOCX integration
 * {docs}/cli[CLI] – command line interface
+
+Related project:
+
+* {asciidoc}[AsciiDoc Tools] – AsciiDoc to DOCX integration
 
 == Sample Code
 

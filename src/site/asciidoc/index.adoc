@@ -1,1 +1,32 @@
-include::../../../README.adoc[]
+= Office-stamper
+
+[.landing-lead]
+Office-stamper fills DOCX templates with your data: Word comments and Spring Expressions
+drive the content, and every bit of your formatting is preserved.
+
+[.landing-actions]
+xref:getting-started.adoc[Get started] link:engine/release-notes.html[4.0 release notes]
+
+[.landing-meta]
+image:https://github.com/verronpro/office-stamper/actions/workflows/integrate-os.yml/badge.svg[Build status, link=https://github.com/verronpro/office-stamper/actions/workflows/integrate-os.yml] image:https://github.com/verronpro/office-stamper/actions/workflows/qodana.yml/badge.svg[Code quality, link=https://github.com/verronpro/office-stamper/actions/workflows/qodana.yml] image:https://github.com/verronpro/office-stamper/actions/workflows/pages.yml/badge.svg[Documentation site, link=https://github.com/verronpro/office-stamper/actions/workflows/pages.yml]
+
+== What it does
+
+* **Design in Word, fill from Java.** Templates are ordinary DOCX files; the library
+  stamps them with data from your context objects at runtime.
+* **Expressions and comments, not markup.** Spring Expression Language handles values
+  and logic, while plain Word comments carry processing instructions such as repeats
+  and conditionals.
+* **Formatting stays intact.** Styles, layout, headers and images from the template
+  survive stamping, including image deduplication to keep output files small.
+* **Secure by default.** SpEL evaluation and SVG parsing run in restricted modes, with
+  an explicit permissive opt-in for trusted templates.
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the dependency and stamp your first
+  template.
+* xref:features.adoc[Features] — repeat, conditional and replacement processing, presets
+  and security modes.
+* xref:examples.adoc[Examples] — code snippets for the public API.
+* xref:about.adoc[About] — modules, contributing, who uses it, and license.

@@ -1,1 +1,33 @@
-include::../../../README.adoc[]
+= Office-stamper Engine
+
+The engine gives Java applications a template API for DOCX generation: Spring
+Expression Language, comment-based directives, and formatting-preserving stamping.
+
+xref:getting-started.adoc[Get started] xref:advanced-features.adoc[Advanced features]
+
+`pro.verron.office-stamper:engine` · MIT License · link:../index.html[All modules]
+
+== What it does
+
+* **Expression-driven templates.** SpEL evaluates values and logic inside ordinary Word
+  documents.
+* **Comment processors.** Repeat regions, conditionals, replacements, and custom
+  directives live as Word comments.
+* **Formatting preserved.** The template's styles, layout, headers, and images survive
+  stamping.
+* **Secure by default.** Restricted SpEL and hardened XML/SVG parsing, with explicit
+  opt-in for trusted templates.
+* **Extensible pipeline.** Custom preprocessors, resolvers, post-processors, and
+  expression functions.
+
+== Explore the documentation
+
+* xref:getting-started.adoc[Getting Started] — add the provider dependency and run the
+  basic stamping loop.
+* xref:introduction.adoc[Introduction] — what Office-stamper does and where it came from.
+* xref:advanced-features.adoc[Advanced Features] — headers and footers, preprocessors,
+  and post-processors.
+* xref:comment-processors.adoc[Comment Processors] — repeat, `displayIf`, `replaceWith`,
+  and custom processors.
+* xref:compatibility.adoc[Compatibility] — supported module and Docx4J combinations.
+* xref:release-notes.adoc[Release Notes] — changes and migration guidance.

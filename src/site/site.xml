@@ -42,6 +42,9 @@
         <social>
             <twitterSite>@j_verron</twitterSite>
         </social>
+        <analytics>
+            <ahrefsKey>NrIzaPLzGmRdnukJ6UpIuA</ahrefsKey>
+        </analytics>
         <ecosystem>
             <title>Ecosystem</title>
             <link href="https://office-stamper.verron.pro" label="Office-stamper"/>

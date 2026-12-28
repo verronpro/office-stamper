@@ -7,7 +7,7 @@
     <parent>
         <groupId>pro.verron</groupId>
         <artifactId>verron-parent</artifactId>
-        <version>1.0.3</version>
+        <version>1.0.4</version>
         <relativePath/>
     </parent>
 
@@ -476,7 +476,7 @@
     <licenses>
         <license>
             <name>MIT License</name>
-            <url>LICENSE</url>
+            <url>https://github.com/verronpro/office-stamper/blob/main/LICENSE</url>
         </license>
     </licenses>
 

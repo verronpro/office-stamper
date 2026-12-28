@@ -104,6 +104,9 @@ Some key points:
 * Make sure the tests are independent and repeatable
 * Use meaningful test names that describe the scenario and expected outcome.
 * Follow the Arrange-Act-Assert pattern
+* Give each new test class at least one `public` class. The Maven site build generates a
+  test-javadoc report and fails with "No public or protected classes found to document" when a
+  module's only test class is package-private.
 
 === Documentation
 

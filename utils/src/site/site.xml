@@ -6,7 +6,7 @@
     <skin>
         <groupId>pro.verron</groupId>
         <artifactId>maven-skin</artifactId>
-        <version>1.0.18</version>
+        <version>1.0.19</version>
     </skin>
 
     <body>

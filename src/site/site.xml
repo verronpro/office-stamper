@@ -6,9 +6,8 @@
     <skin>
         <groupId>pro.verron</groupId>
         <artifactId>maven-skin</artifactId>
-        <version>1.0.17</version>
+        <version>1.0.18</version>
     </skin>
-
 
     <body>
         <links>
@@ -16,20 +15,30 @@
             <item name="GitHub" href="https://github.com/verronpro/office-stamper"/>
         </links>
 
-        <!-- Modules and Reports menus will aggregate content from all modules -->
-        <menu name="Office-stamper">
-            <item name="Overview" href="index.html"/>
+        <menu name="Documentation">
+            <item name="Home" href="index.html"/>
             <item name="Getting Started" href="getting-started.html"/>
             <item name="Features" href="features.html"/>
+            <item name="Release Notes" href="engine/release-notes.html"/>
+            <item name="Contributing" href="engine/contributing.html"/>
             <item name="Examples" href="examples.html"/>
             <item name="About" href="about.html"/>
         </menu>
         <menu ref="modules"/>
-        <menu name="Project Info">
-            <item name="Release Notes" href="engine/release-notes.html"/>
-            <item name="Contributing" href="engine/contributing.html"/>
-        </menu>
         <menu name="Reports" ref="reports"/>
+
+        <menu name="Community">
+            <item name="GitHub" href="https://github.com/verronpro/office-stamper"/>
+            <item name="Issues" href="https://github.com/verronpro/office-stamper/issues"/>
+            <item name="Discussions" href="https://github.com/verronpro/office-stamper/discussions"/>
+        </menu>
+
+        <menu name="Related">
+            <item name="AsciiDoc Tools" href="https://asciidoc.verron.pro"/>
+            <item name="ImageIO Tools" href="https://imageio.verron.pro"/>
+            <item name="Maven Skin" href="https://maven-skin.verron.pro"/>
+            <item name="Verron.pro Blog" href="https://verron.pro"/>
+        </menu>
     </body>
 
     <poweredBy>
@@ -39,25 +48,12 @@
     </poweredBy>
 
     <custom>
+        <layout>landing</layout>
         <social>
             <twitterSite>@j_verron</twitterSite>
         </social>
-        <analytics>
-            <ahrefsKey>NrIzaPLzGmRdnukJ6UpIuA</ahrefsKey>
-        </analytics>
-        <ecosystem>
-            <title>Ecosystem</title>
-            <link href="https://office-stamper.verron.pro" label="Office-stamper"/>
-            <link href="https://asciidoc.verron.pro" label="AsciiDoc Tools"/>
-            <link href="https://imageio.verron.pro" label="ImageIO Tools"/>
-            <link href="https://maven-skin.verron.pro" label="Maven Skin"/>
-            <link href="https://verron.pro/projects.html" label="All projects"/>
-        </ecosystem>
         <logo>images/logo.png</logo>
         <favicon>images/logo.png</favicon>
     </custom>
 
-    <edit>https://github.com/verronpro/office-stamper.git</edit>
-    <publishDate/>
-    <version/>
 </site>

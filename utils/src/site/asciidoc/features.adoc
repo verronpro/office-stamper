@@ -1,25 +1,27 @@
 = Features
 
-The `utils` module contains low-level utilities shared by the Office-stamper engine and
-tools.
-
-== WML helpers
-
-Factories and utilities for working with WordprocessingML and Docx4J — building and
-querying runs, paragraphs, and tables without boilerplate.
+The `utils` module contains Docx4J-free low-level utilities shared by the Office-stamper
+engine and providers.
 
 == Iterator utilities
 
-Specialized iterators such as `SlicingIterator` for robust, segment-based traversal of
-document parts.
+`SlicingIterator`, `FilteringIterator`, `MappingIterator` and `ResetableIterator` provide
+reusable, segment-based traversal of sequences.
 
 == Functional helpers
 
-Common functional interfaces and utility methods used across the codebase.
+`TriFunction` and `UtilsException` are shared across the codebase.
 
-== Bit/byte helpers
+== Image and SVG helpers
 
-Low-level utilities for data manipulation.
+`Dimension`, `ImgFormat`, `ImgUtils` and `SvgUtils` handle format detection and dimension
+inspection without depending on OOXML types.
+
+== Where WML helpers live
+
+WordprocessingML factories and traversal helpers used to be part of `utils`; they now
+live in `officestamper-docx4j-sources` and are compiled into the Docx4J providers, where
+the matching OOXML types are available.
 
 == Related
 

@@ -1,22 +1,32 @@
 = Office-stamper CLI
 
-Office-stamper CLI stamps DOCX and PowerPoint templates from JSON, CSV, properties,
-XML/HTML, or XLSX data — no Java code required.
+Run Office-stamper from a shell or CI job: stamp `.docx` and `.pptx` templates from
+JSON, CSV, properties, XML or XLSX data without writing Java.
 
 xref:getting-started.adoc[Get started] xref:examples.adoc[Examples]
 
 `pro.verron.office-stamper:cli` · MIT License · link:../index.html[All modules]
 
+== Why this module exists
+
+The library modules are meant to be embedded in Java applications. This module is the
+command-line front end for everyone else: build pipelines, content teams and one-off
+document generation. It supplies data loading, argument parsing, diagnostics and
+distributable binaries around the core stamping code, instead of asking users to write
+a `main` class and assemble their own classpath.
+
 == What it does
 
-* **One command, many data formats.** Read JSON, CSV, Java properties, XML/HTML, or XLSX
-  as template data.
-* **Word and PowerPoint templates.** Stamp `.docx` and `.pptx` files with the same engine
-  that powers the library.
-* **Build-safe by default.** Validate templates with `--dry-run` and emit structured JSON
-  logs for CI pipelines.
-* **Shareable binaries.** Package a native Windows EXE installer or a portable single-file
-  executable with Maven profiles.
+* *Many data sources*: `Contextualizer` reads JSON, CSV, Java properties, well-formed
+  XML/HTML and XLSX; YAML is supported lazily when `jackson-dataformat-yaml` is on the
+  classpath.
+* *Two template kinds*: `.docx` goes through the standard provider-backed stamping
+  pipeline; `.pptx` uses an experimental minimal resolution pipeline that bypasses the
+  library's engine configuration.
+* *CI-friendly diagnostics*: `--dry-run` validates without writing output, with JSON
+  logs and reports, directory stamping, watch mode and environment binding.
+* *Shareable binaries*: Windows EXE installer (`windows-exe`) and portable single-file
+  executable (`windows-portable`) Maven profiles.
 
 == Explore the documentation
 

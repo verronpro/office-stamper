@@ -1,49 +1,41 @@
 // suppress inspection "AsciiDocLinkResolve" for whole file
-:ghos: https://github.com/verronpro/office-stamper
 :docs: https://office-stamper.verron.pro/engine
 :blog: https://verron.pro
 
 = Office-stamper Engine
 
-The `engine` module is the heart of Office-stamper.
-It provides the core templating logic, SpEL evaluation, and the public API for stamping DOCX documents.
+The Docx4J-free core of Office-stamper: public API, SpEL evaluation, presets, security
+modes and the provider SPI — with no document-format implementation of its own.
 
-== Key Features
+== Why this module exists
 
-* **Core Stamping Logic**: High-performance DOCX processing using Docx4J.
-* **SpEL Integration**: Powerful expression evaluation for dynamic content.
-* **Comment Processors**: Extensible system for processing Word comments as instructions.
-* **Security**: Secure-by-default SpEL evaluation and XML parsing.
-* **API**: Clean and easy-to-use Java API.
+It isolates configuration and extension from any Docx4J version. Its only compile-time
+dependencies are `utils`, `spring-expression` and provided `slf4j-api`, and its module
+descriptor declares `uses OfficeStamper` rather than providing one. The engine alone
+cannot stamp a `.docx`: `OfficeStampers.docxStamper()` discovers a provider through
+`ServiceLoader` and fails loudly if none is present.
 
-== Quick Start
+To stamp documents, depend on `officestamper-docx4j11` or `officestamper-docx4j17`.
+Depend on `engine` directly when writing a custom provider or extending the pipeline.
+WordprocessingML traversal, header/footer handling and image deduplication live in the
+providers' shared sources.
 
-[source,java]
-----
-var context = new YourContext(...);
-var stamper = OfficeStampers.docxStamper();
-stamper.stamp(templateStream, context, outputStream);
-----
+== What it does
 
-== Maven Coordinates
+* Format-filtered provider discovery via `OfficeStampers.stamper(format)`.
+* Restricted Spring Expression Language by default, with explicit `SecurityMode.PERMISSIVE`
+  opt-in for trusted templates.
+* Presets (`minimal`, `standard`, `full`), comment processor definitions, and hooks for
+  custom preprocessors, resolvers, post-processors and expression functions.
 
-[source,xml]
-----
-<dependency>
-    <groupId>pro.verron.office-stamper</groupId>
-    <artifactId>engine</artifactId>
-    <version>${project.version}</version>
-</dependency>
-----
+Maven coordinates: `pro.verron.office-stamper:engine` (use the latest published version);
+for stamping, add a provider artifact instead.
 
 == Documentation
 
-For detailed documentation on how to use the engine, see the {docs}[Official Documentation].
-
-* link:{docs}/introduction.html[Introduction]
-* link:{docs}/getting-started.html[Getting Started]
-* link:{docs}/template-expressions.html[Template Expressions]
-* link:{docs}/comment-processors.html[Comment Processors]
+{docs}[Official Documentation] — link:{docs}/introduction.html[Introduction],
+link:{docs}/getting-started.html[Getting Started],
+link:{docs}/compatibility.html[Compatibility].
 
 == Author
 

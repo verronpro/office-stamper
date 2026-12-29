@@ -1,19 +1,28 @@
 = Office-stamper Excel Context
 
-Use Excel workbooks as Office-stamper data sources: each sheet and row becomes a
-SpEL-accessible context for your DOCX templates.
+Expose `.xlsx` workbooks as `Map`-based SpEL contexts, so spreadsheet data can drive a
+DOCX template without converting it to JSON or Java beans first.
 
 xref:getting-started.adoc[Get started] xref:examples.adoc[Examples]
 
-`pro.verron.office-stamper:excel-context` · MIT License · link:../index.html[All modules]
+`pro.verron.excel:excel-context` · MIT License · link:../index.html[All modules]
+
+== Why this module exists
+
+Many Office-stamper users already keep their template data in Excel. This module bridges
+`SpreadsheetMLPackage` to the `Map<String, Object>` contract the stamping engine expects,
+in a separate artifact so the engine and providers stay free of spreadsheet-reading
+dependencies unless you opt in. The CLI uses it for its XLSX data source.
 
 == What it does
 
-* **Spreadsheet-native data.** Manage template data in `.xlsx` files instead of
-  hand-written JSON or Java beans.
-* **Flexible mapping.** Sheets and rows map to structures compatible with SpEL
-  expressions.
-* **Simple API.** Load a workbook and pass the resulting context to the engine as usual.
+* *`ExcelContext extends AbstractMap<String, Object>`*: lazy access to sheets by name
+  or index, A1 cell lookup, a default `"rows"` table and optional named tables.
+* *Loading*: `ExcelContext.from(Path)`, `from(InputStream)` or
+  `from(SpreadsheetMLPackage)`, all backed by Docx4J's SpreadsheetML support.
+* *Joining*: `joinAllSheets(...)` performs an inner join across sheets when data is
+  spread over multiple tabs.
+* *Result*: pass the context straight into the stamping engine like any other map.
 
 == Explore the documentation
 

@@ -14,7 +14,7 @@ build from source, and load your first Excel data source.
 [source,xml]
 ----
 <dependency>
-    <groupId>pro.verron.office-stamper</groupId>
+    <groupId>pro.verron.excel</groupId>
     <artifactId>excel-context</artifactId>
     <version>${project.version}</version>
 </dependency>

@@ -1,13 +1,12 @@
 = Getting Started
 
-This guide gets the Office-stamper `utils` module working: add the dependency and build
-from source.
+`utils` is a Docx4J-free low-level module consumed mainly by the engine and providers;
+most applications get it transitively and do not depend on it directly.
 
 == Prerequisites
 
-* A JDK matching the project baseline: **Java 25** (Maven `release` is set to 25; the
-  runtime requires Java 17+).
-* **Apache Maven 3.9+** (or the project's Maven wrapper, if present).
+* **Java 25** (Maven `release` is set to 25; the runtime requires Java 17+).
+* **Apache Maven 3.9+**.
 
 == Add the dependency
 
@@ -16,7 +15,7 @@ from source.
 <dependency>
     <groupId>pro.verron.office-stamper</groupId>
     <artifactId>utils</artifactId>
-    <version>${project.version}</version>
+    <version>4.0</version>
 </dependency>
 ----
 
@@ -29,11 +28,8 @@ cd office-stamper
 mvn install
 ----
 
-`utils` is a low-level module consumed mainly by the engine and tools; most users will
-not depend on it directly.
-
 == Where to go next
 
-* xref:features.adoc[Features] — WML helpers, iterators, and functional helpers.
+* xref:features.adoc[Features] — iterators, functional types, image and SVG helpers.
 * xref:examples.adoc[Examples] — how the engine uses these utilities.
-* xref:index.adoc[Overview] — the module README and links to the full documentation.
+* xref:index.adoc[Overview] — why WordprocessingML helpers moved to the providers.

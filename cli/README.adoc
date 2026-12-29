@@ -1,60 +1,39 @@
 // suppress inspection "AsciiDocLinkResolve" for whole file
-:ghos: https://github.com/verronpro/office-stamper
 :docs: https://office-stamper.verron.pro/cli
 :blog: https://verron.pro
 
 = Office-stamper CLI
 
-The `cli` module provides a command-line interface to the Office-stamper engine.
-It allows for stamping DOCX (Word) and PPTX (PowerPoint) templates from various input data formats.
+Run Office-stamper from a shell or CI job: stamp `.docx` and `.pptx` templates from
+JSON, CSV, properties, XML or XLSX data without writing Java.
 
-== Key Features
+== Why this module exists
 
-* **Multiple Data Formats**: Supports JSON, CSV, Java properties, XML/HTML, and XLSX inputs.
-* **Format Support**: Choose between Word (.docx) or PowerPoint (.pptx) templates.
-* **Diagnostics**: Built-in diagnostic mode for environment reporting.
-* **Native Packaging**: Support for building Windows EXE installers and portable binaries.
+The library modules are embedded in Java applications; this module is the command-line
+front end for pipelines, content teams and one-off generation. It adds data loading,
+argument parsing, diagnostics and distributable binaries around the core stamping code.
 
-== Usage
+== What it does
+
+* Data sources: JSON, CSV, Java properties, well-formed XML/HTML and XLSX; YAML is
+  supported lazily when `jackson-dataformat-yaml` is on the classpath.
+* `.docx` uses the provider-backed stamping pipeline; `.pptx` uses an experimental
+  minimal resolution pipeline that bypasses the library's engine configuration.
+* `--dry-run`, JSON logs/reports, directory stamping, watch mode and environment binding.
+* Windows EXE installer (`windows-exe`) and portable single-file EXE (`windows-portable`)
+  Maven profiles.
 
 [source,bash]
 ----
-officestamper \
-  -d data.json \
-  -t template.docx \
-  -o output.docx
+officestamper -d data.json -t template.docx -o output.docx
 ----
 
-== Maven Coordinates
-
-[source,xml]
-----
-<dependency>
-    <groupId>pro.verron.office-stamper</groupId>
-    <artifactId>cli</artifactId>
-    <version>${project.version}</version>
-</dependency>
-----
-
-== Windows Packaging
-
-You can build a native Windows EXE installer or a portable single-file EXE using specific Maven profiles.
-
-=== EXE Installer
-[source,powershell]
-----
-mvn -pl :cli -am -P windows-exe -DskipTests package
-----
-
-=== Portable EXE
-[source,powershell]
-----
-mvn -pl :cli -am -P windows-portable -DskipTests package
-----
+Maven coordinates: `pro.verron.office-stamper:cli` (use the latest published version).
 
 == Documentation
 
-For more detailed information, visit the {docs}[Official Documentation].
+{docs}[Official Documentation] — link:{docs}/getting-started.html[Getting Started],
+link:{docs}/features.html[Features].
 
 == Author
 

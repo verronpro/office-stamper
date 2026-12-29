@@ -1,24 +1,34 @@
 = Office-stamper Utils
 
-Low-level helpers shared by the Office-stamper engine and tools: WordprocessingML
-factories, slicing iterators, functional helpers, and byte utilities.
+Docx4J-free low-level helpers — iterators, functional types, image and SVG utilities —
+shared by the engine and the providers.
 
 xref:getting-started.adoc[Get started] xref:features.adoc[Features]
 
 `pro.verron.office-stamper:utils` · MIT License · link:../index.html[All modules]
 
+== Why this module exists
+
+Both the engine and the Docx4J providers need small utilities for traversing iterables,
+handling image formats and inspecting SVG dimensions, but neither should own them or
+depend on the other's OOXML types. `utils` holds those primitives in a Docx4J-free
+artifact so every other Office-stamper module can share the same code.
+
+WordprocessingML factories and traversal helpers used to live here; they now belong to
+`officestamper-docx4j-sources` and are compiled into the Docx4J providers, where the
+matching OOXML types are available. Applications normally get `utils` transitively and
+should depend on a provider artifact rather than on `utils` directly.
+
 == What it does
 
-* **WML helpers.** Build and query runs, paragraphs, and tables without Docx4J
-  boilerplate.
-* **Iterator utilities.** Reusable segment traversal such as `SlicingIterator`.
-* **Functional and byte helpers.** Shared low-level types used across the codebase.
-
-`utils` is an internal module whose primary consumer is the engine; most applications
-should depend on a provider artifact instead.
+* *Iterators*: `SlicingIterator`, `FilteringIterator`, `MappingIterator` and
+  `ResetableIterator` for reusable segment traversal.
+* *Functional*: `TriFunction`, plus `UtilsException` for shared error handling.
+* *Image and SVG*: `Dimension`, `ImgFormat`, `ImgUtils` and `SvgUtils` for format
+  detection and dimension inspection without Docx4J.
 
 == Explore the documentation
 
 * xref:getting-started.adoc[Getting Started] — add the dependency and build from source.
-* xref:features.adoc[Features] — the four utility families at a glance.
+* xref:features.adoc[Features] — the utility families at a glance.
 * xref:examples.adoc[Examples] — how the engine uses these utilities in practice.

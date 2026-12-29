@@ -1,32 +1,44 @@
 = Office-stamper Engine
 
-The engine gives Java applications a template API for DOCX generation: Spring
-Expression Language, comment-based directives, and formatting-preserving stamping.
+The Docx4J-free core: public API, SpEL evaluation, presets, security modes and the
+provider SPI — with no document-format implementation of its own.
 
-xref:getting-started.adoc[Get started] xref:advanced-features.adoc[Advanced features]
+xref:getting-started.adoc[Get started] xref:compatibility.adoc[Compatibility]
 
 `pro.verron.office-stamper:engine` · MIT License · link:../index.html[All modules]
 
+== Why this module exists
+
+The parent project describes what Office-stamper does for users; this module isolates
+*how* it is configured and extended, independent of any Docx4J version. Its only
+compile-time dependencies are `utils`, `spring-expression` and provided `slf4j-api`, and
+its module descriptor declares `uses OfficeStamper` rather than providing one.
+
+That means `engine` alone cannot open or stamp a `.docx`: `OfficeStampers.docxStamper()`
+discovers a provider through `ServiceLoader` and fails loudly if none is present. To stamp
+documents, add `officestamper-docx4j11` or `officestamper-docx4j17`. Depend on `engine`
+directly when you are writing a custom provider or customizing the pipeline. The actual
+WordprocessingML traversal, header/footer handling and image deduplication live in the
+providers' shared sources, not here.
+
 == What it does
 
-* **Expression-driven templates.** SpEL evaluates values and logic inside ordinary Word
-  documents.
-* **Comment processors.** Repeat regions, conditionals, replacements, and custom
-  directives live as Word comments.
-* **Formatting preserved.** The template's styles, layout, headers, and images survive
-  stamping.
-* **Secure by default.** Restricted SpEL and hardened XML/SVG parsing, with explicit
-  opt-in for trusted templates.
-* **Extensible pipeline.** Custom preprocessors, resolvers, post-processors, and
-  expression functions.
+* *Provider discovery*: `OfficeStampers.stamper(format)` selects a provider by format
+  (`"docx"` by default) and reports missing or ambiguous registrations.
+* *Expression-driven templates*: restricted Spring Expression Language evaluates values
+  and logic; `SecurityMode.RESTRICTED` is the default, with explicit opt-in for
+  permissive evaluation.
+* *Comment processors*: repeat regions, `displayIf`, `replaceWith` and custom directives
+  are described at the API level here and executed by a provider.
+* *Extensible pipeline*: custom preprocessors, resolvers, post-processors and expression
+  functions, plus `minimal`, `standard` and `full` presets.
 
 == Explore the documentation
 
-* xref:getting-started.adoc[Getting Started] — add the provider dependency and run the
+* xref:getting-started.adoc[Getting Started] — add a provider dependency and run the
   basic stamping loop.
 * xref:introduction.adoc[Introduction] — what Office-stamper does and where it came from.
-* xref:advanced-features.adoc[Advanced Features] — headers and footers, preprocessors,
-  and post-processors.
+* xref:advanced-features.adoc[Advanced Features] — preprocessors and post-processors.
 * xref:comment-processors.adoc[Comment Processors] — repeat, `displayIf`, `replaceWith`,
   and custom processors.
 * xref:compatibility.adoc[Compatibility] — supported module and Docx4J combinations.

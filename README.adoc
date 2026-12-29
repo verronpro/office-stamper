@@ -123,11 +123,14 @@ For the latest changes and migration guides, please refer to:
 
 == Modules
 
-This repository is structured into several modules:
+The root project is a POM aggregator; runtime stamping requires a provider.
 
-* {docs}/engine[Engine] – core templating engine and public API
-* {docs}/utils[Utils] – low-level utilities
-* {docs}/cli[CLI] – command line interface
+* {docs}/engine[Engine] – Docx4J-free core API, SpEL pipeline, presets and provider SPI
+* `officestamper-docx4j11` / `officestamper-docx4j17` – DOCX (and PPTX) providers on
+  Docx4J 11 and 17.3.8; `officestamper-xml` is an experimental Docx4J-free provider
+* {docs}/utils[Utils] – Docx4J-free low-level helpers
+* {docs}/excel-context[Excel Context] – optional `.xlsx` data source (`pro.verron.excel:excel-context`)
+* {docs}/cli[CLI] – command line interface and Windows binaries
 
 Related project:
 
